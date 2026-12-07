@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Vintage Car Interior</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manjari:wght@400;700&display=swap">
+  <link rel="stylesheet" href="styles.css?v=110">
+  <link rel="stylesheet" href="components/laptop/laptop.css?v=96">
+</head>
+<body>
+  <main class="viewport">
+    <h1 class="sr-only">Vintage car interior</h1>
+    <div class="stage" id="stage">
+      <div class="road-mode day-road">
+        <video class="road-video" id="day-road" src="assets/bg-day-road.mp4?v=2" autoplay loop muted playsinline preload="auto"></video>
+      </div>
+      <div class="road-mode night-road">
+        <video class="road-video" id="night-road" src="assets/bg-night-road.mp4" autoplay loop muted playsinline preload="auto"></video>
+      </div>
+
+      <div class="mirror mirror-left">
+        <div class="mirror-mode day-road">
+          <canvas class="mirror-canvas" data-group="day" data-side="left" aria-hidden="true"></canvas>
+        </div>
+        <div class="mirror-mode night-road">
+          <canvas class="mirror-canvas" data-group="night" data-side="left" aria-hidden="true"></canvas>
+        </div>
+        <div class="mirror-tint"></div>
+        <div class="mirror-sheen"></div>
+      </div>
+      <div class="mirror mirror-right">
+        <div class="mirror-mode day-road">
+          <canvas class="mirror-canvas" data-group="day" data-side="right" aria-hidden="true"></canvas>
+        </div>
+        <div class="mirror-mode night-road">
+          <canvas class="mirror-canvas" data-group="night" data-side="right" aria-hidden="true"></canvas>
+        </div>
+        <div class="mirror-tint"></div>
+        <div class="mirror-sheen"></div>
+      </div>
+
+      <img class="layer interior dimmable" src="wide/day-interior.png" alt="" draggable="false">
+      <img class="layer rear-mirror" src="wide/night-rear-mirror.png" alt="" draggable="false">
+      <img class="layer night-character dimmable" src="wide/overlay-night-character.png" alt="" draggable="false">
+      <img class="layer visor" src="wide/overlay-visor-down.png" alt="" draggable="false">
+      <div class="sticker-peel">
+        <img class="layer sticker-name" src="assets/sticker-name.png" alt="" draggable="false">
+        <div class="sticker-back" aria-hidden="true"></div>
+        <div class="sticker-crease-mask" aria-hidden="true">
+          <div class="sticker-crease"></div>
+        </div>
+      </div>
+      <div class="id-card-group">
+        <div class="id-hang">
+          <img class="layer id-card dimmable" src="wide/prop-idCard.png" alt="" draggable="false">
+          <img class="layer id-glow" src="wide/prop-idCard-glow.png" alt="" draggable="false">
+          <div class="slo-hang">
+            <img class="layer sway sway-slo dimmable" src="wide/prop-slobro.png" alt="" draggable="false">
+          </div>
+          <img class="layer intro-pulse intro-pulse-id" src="wide/intro-id-pulse.png" alt="" draggable="false">
+          <img class="text-id" src="wide/text-id.png?v=3" alt="" draggable="false">
+          <div class="hit hit-id" role="button" tabindex="0" aria-label="Open Beverly Li ID card"></div>
+        </div>
+      </div>
+      <img class="layer stitch dimmable" src="wide/prop-stitch.png" alt="" draggable="false">
+      <img class="layer glove dimmable" src="wide/prop-opened-glove.png" alt="" draggable="false">
+
+      <img class="layer gauges" src="wide/night-gauges-glow.png" alt="" draggable="false">
+      <img class="layer radio" src="wide/prop-radio-active.png" alt="" draggable="false">
+      <img class="layer btn-glow btn-play" src="wide/play-pause.png" alt="" draggable="false">
+      <img class="layer btn-glow btn-skip" src="wide/skip-song.png" alt="" draggable="false">
+      <img class="layer phone-glow" src="wide/prop-phone-glow.png" alt="" draggable="false">
+      <img class="text-phone" src="wide/text-phone.png?v=3" alt="" draggable="false">
+      <img class="text-on-off" src="wide/text-on-off.png?v=3" alt="" draggable="false">
+      <img class="text-skip" src="wide/text-skip.png?v=3" alt="" draggable="false">
+      <img class="text-stuff" src="wide/text-stuff.png?v=3" alt="" draggable="false">
+      <img class="text-projects" src="wide/text-projects.png?v=3" alt="" draggable="false">
+      <img class="layer laptop-glow" src="wide/prop-laptop-glow.png" alt="" draggable="false">
+      <img class="layer state-glow visor-up-glow" src="wide/prop-visor-up-glow.png" alt="" draggable="false">
+      <img class="layer state-glow visor-down-glow" src="wide/prop-visor-down-glow.png" alt="" draggable="false">
+      <img class="layer state-glow glove-closed-glow" src="wide/prop-glove-glow.png" alt="" draggable="false">
+      <img class="layer state-glow glove-open-glow" src="wide/prop-glove-open-glow.png" alt="" draggable="false">
+      <img class="layer intro-pulse" src="wide/intro-visor-pulse.png" alt="" draggable="false">
+      <img class="layer intro-pulse" src="wide/intro-phone-pulse.png" alt="" draggable="false">
+      <img class="layer intro-pulse" src="wide/intro-play-pulse.png" alt="" draggable="false">
+      <img class="layer intro-pulse" src="wide/intro-laptop-pulse.png" alt="" draggable="false">
+      <img class="layer intro-pulse" src="wide/intro-glove-pulse.png" alt="" draggable="false">
+      <img class="visor-tab tab-profile" src="wide/tab-profile.png" alt="" draggable="false">
+      <img class="visor-tab tab-project" src="wide/tab-project.png" alt="" draggable="false">
+      <img class="visor-tab tab-contact" src="wide/tab-contact.png" alt="" draggable="false">
+      <img class="visor-tab tab-profile tab-profile-hover" src="wide/tab-profile-hover.png" alt="" draggable="false">
+      <img class="visor-tab tab-project tab-project-hover" src="wide/tab-project-hover.png" alt="" draggable="false">
+      <img class="visor-tab tab-contact tab-contact-hover" src="wide/tab-contact-hover.png" alt="" draggable="false">
+
+      <div class="hit hit-visor" role="button" tabindex="0" aria-pressed="false" aria-label="Driver sun visor. Toggle day and night."></div>
+      <div class="hit hit-sticker" role="button" tabindex="0" aria-label="Drag to peel name sticker"></div>
+      <div class="hit hit-glove" role="button" tabindex="0" aria-label="Open glove compartment"></div>
+      <div class="hit hit-play" role="button" tabindex="0" aria-pressed="false" aria-label="Play or pause the radio."></div>
+      <div class="hit hit-skip" role="button" tabindex="0" aria-label="Skip song."></div>
+      <div class="hit hit-phone" role="button" tabindex="0" aria-label="Open phone"></div>
+      <div class="hit hit-laptop" role="button" tabindex="0" aria-label="Passenger laptop"></div>
+      <div class="hit hit-tab-profile" role="button" tabindex="0" aria-label="Profile"></div>
+      <div class="hit hit-tab-project" role="button" tabindex="0" aria-label="Projects"></div>
+      <div class="hit hit-tab-contact" role="button" tabindex="0" aria-label="Contact"></div>
+      <div class="contact-pop" id="contact-pop" role="dialog" aria-modal="false" aria-hidden="true" aria-label="Contact">
+        <button class="contact-pop-backdrop" type="button" aria-label="Close contact"></button>
+        <img class="contact-pop-art" src="wide/contact-pop-up.png" alt="" draggable="false">
+        <div class="contact-pop-card"></div>
+        <a class="contact-pop-link contact-pop-email" href="mailto:beverlyruanli@hotmail.com?subject=Contact%20Designer!">beverlyruanli@hotmail.com</a>
+        <a class="contact-pop-link contact-pop-linkedin" href="https://www.linkedin.com/in/beverly-ruan-li-product-designer/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="contact-pop-link contact-pop-instagram" href="https://www.instagram.com/bevy4/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+    </div>
+  </main>
+
+  <aside class="rotate-hint" id="rotate-hint">
+    <button class="rotate-hint-dismiss" type="button">
+      <svg class="rotate-hint-icon" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
+        <rect x="9" y="3.5" width="10" height="17" rx="2" fill="none" stroke="#f4efe6" stroke-width="1.6"></rect>
+        <path d="M12.2 6.2h3.6" fill="none" stroke="#f4efe6" stroke-width="1.6" stroke-linecap="round"></path>
+        <path d="M17.6 15.2a5.4 5.4 0 1 1-.9-3.3" fill="none" stroke="#ff9e2c" stroke-width="1.6" stroke-linecap="round"></path>
+        <path d="M16.8 10.2h3.4V13.4" fill="none" stroke="#ff9e2c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      <span class="rotate-hint-text">Rotate your phone horizontally for the best full view of the car interior.</span>
+      <span class="rotate-hint-x" aria-hidden="true">×</span>
+    </button>
+  </aside>
+
+  <div class="id-modal" id="id-modal" role="dialog" aria-modal="false" aria-hidden="true" aria-label="Beverly Li ID card">
+    <div class="id-modal-scene">
+      <div class="id-modal-pop">
+        <button class="id-flip-zone" type="button" aria-label="Flip ID card"></button>
+        <button class="id-modal-close" type="button" aria-label="Close">
+          <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
+            <path d="M7 7l14 14M21 7L7 21" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"></path>
+          </svg>
+        </button>
+        <div class="id-modal-card" id="id-modal-card">
+          <div class="id-face id-face-front">
+            <img src="assets/id/ID_front.png" alt="Beverly Li, Product Designer" draggable="false">
+            <div class="resume-patch" aria-hidden="true">
+              <img src="assets/id/ID_front.png" alt="" draggable="false">
+            </div>
+            <a class="resume-link" href="assets/id/Beverly_Li_Resume.pdf" download="Beverly_Li_Resume.pdf" aria-label="Download Beverly Li resume">
+              <span class="resume-line"></span>
+            </a>
+          </div>
+          <div class="id-face id-face-back">
+            <img src="assets/id/ID_back.png" alt="" draggable="false">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="glove-modal" id="glove-modal" role="dialog" aria-modal="false" aria-hidden="true" aria-label="Glove compartment">
+    <div class="glove-modal-scene">
+      <div class="glove-modal-pop">
+        <button class="glove-modal-close" type="button" aria-label="Close">
+          <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
+            <path d="M7 7l14 14M21 7L7 21" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"></path>
+          </svg>
+        </button>
+        <div class="glove-view">
+          <img class="glove-dashboard" src="assets/glove-compartment/glove-dashboard.png?v=1" alt="Open glove compartment" draggable="false">
+          <img class="glove-paper-rest" src="assets/glove-compartment/closed-paper.png" alt="" draggable="false">
+          <img class="glove-paper-hover" src="assets/glove-compartment/ball-hover.png" alt="" draggable="false">
+          <button class="glove-paper" type="button" aria-label="Open crumpled note"></button>
+        </div>
+      </div>
+    </div>
+    <div class="glove-note" id="glove-note" hidden>
+      <div class="glove-note-pop">
+        <button class="glove-note-close" type="button" aria-label="Close note">
+          <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
+            <path d="M7 7l14 14M21 7L7 21" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"></path>
+          </svg>
+        </button>
+        <img class="glove-note-sheet" src="assets/glove-compartment/open-paper.png" alt="More goodies coming soon" draggable="false">
+      </div>
+    </div>
+  </div>
+
+  <div class="phone-modal" id="phone-modal" role="dialog" aria-modal="false" aria-hidden="true" aria-label="iPhone">
+    <div class="phone-modal-scene">
+      <div class="phone-modal-pop">
+        <button class="phone-modal-close" type="button" aria-label="Close">
+          <svg class="phone-modal-x" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
+            <path d="M7 7l14 14M21 7L7 21" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"></path>
+          </svg>
+          <svg class="phone-modal-back" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
+            <path d="M12.4 12.2 7 17l5.4 4.8" fill="none" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M8.5 17H16c3.4 0 5.7-2.2 5.7-5.2S19.4 6.6 16 6.6h-2.4" fill="none" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"></path>
+          </svg>
+        </button>
+        <div class="phone-frame" id="phone-frame">
+          <img class="phone-wallpaper" src="assets/phone-apps/phone-wallpaper.jpg" alt="" draggable="false">
+          <img class="phone-shell" src="assets/phone-apps/phone-layout.png" alt="" draggable="false">
+          <div class="phone-apps">
+            <a class="phone-app" href="https://www.linkedin.com/in/beverly-ruan-li-product-designer" target="_blank" rel="noopener noreferrer">
+              <img src="assets/phone-apps/linkedin.png" alt="" draggable="false">
+              <span>Linkedin</span>
+            </a>
+            <button class="phone-app" type="button" data-app="resume">
+              <img src="assets/phone-apps/resume.png" alt="" draggable="false">
+              <span>Resume</span>
+            </button>
+            <a class="phone-app" href="https://www.instagram.com/bevy4/" target="_blank" rel="noopener noreferrer">
+              <img src="assets/phone-apps/instagram.png" alt="" draggable="false">
+              <span>Instagram</span>
+            </a>
+            <a class="phone-app" href="mailto:beverlyruanli@hotmail.com">
+              <img src="assets/phone-apps/mail.png" alt="" draggable="false">
+              <span>Contact Me</span>
+            </a>
+            <button class="phone-app" type="button" data-app="photos">
+              <img src="assets/phone-apps/gallery.png" alt="" draggable="false">
+              <span>Photos</span>
+            </button>
+          </div>
+          <div class="phone-library" id="phone-library">
+            <div class="phone-library-scroll">
+              <div class="phone-library-grid">
+                <button class="phone-photo" type="button"><img src="assets/phone-apps/photos/pic (1).jpeg" alt="Photo 1" draggable="false"></button>
+                <button class="phone-photo" type="button"><img src="assets/phone-apps/photos/pic (2).jpeg" alt="Photo 2" draggable="false"></button>
+                <button class="phone-photo" type="button"><img src="assets/phone-apps/photos/pic (3).jpeg" alt="Photo 3" draggable="false"></button>
+                <button class="phone-photo" type="button"><img src="assets/phone-apps/photos/pic (4).jpeg" alt="Photo 4" draggable="false"></button>
+                <button class="phone-photo" type="button"><img src="assets/phone-apps/photos/pic (5).jpeg" alt="Photo 5" draggable="false"></button>
+                <button class="phone-photo" type="button"><img src="assets/phone-apps/photos/pic (6).jpeg" alt="Photo 6" draggable="false"></button>
+                <button class="phone-photo" type="button"><img src="assets/phone-apps/photos/pic (7).jpeg" alt="Photo 7" draggable="false"></button>
+                <button class="phone-photo" type="button"><img src="assets/phone-apps/photos/pic (8).jpeg" alt="Photo 8" draggable="false"></button>
+                <button class="phone-photo" type="button"><img src="assets/phone-apps/photos/pic (9).jpeg" alt="Photo 9" draggable="false"></button>
+                <button class="phone-photo" type="button"><img src="assets/phone-apps/photos/pic (10).jpeg" alt="Photo 10" draggable="false"></button>
+                <button class="phone-photo" type="button"><img src="assets/phone-apps/photos/pic (11).jpeg" alt="Photo 11" draggable="false"></button>
+                <button class="phone-photo" type="button"><img src="assets/phone-apps/photos/pic (12).jpeg" alt="Photo 12" draggable="false"></button>
+                <button class="phone-photo" type="button"><img src="assets/phone-apps/photos/pic (13).jpeg" alt="Photo 13" draggable="false"></button>
+                <button class="phone-photo" type="button"><img src="assets/phone-apps/photos/pic (14).jpeg" alt="Photo 14" draggable="false"></button>
+                <button class="phone-photo" type="button"><img src="assets/phone-apps/photos/pic (15).jpeg" alt="Photo 15" draggable="false"></button>
+                <button class="phone-photo" type="button"><img src="assets/phone-apps/photos/pic (16).jpeg" alt="Photo 16" draggable="false"></button>
+                <button class="phone-photo" type="button"><img src="assets/phone-apps/photos/pic (17).jpeg" alt="Photo 17" draggable="false"></button>
+                <button class="phone-photo" type="button"><img src="assets/phone-apps/photos/pic (18).jpeg" alt="Photo 18" draggable="false"></button>
+                <button class="phone-photo" type="button"><img src="assets/phone-apps/photos/pic (19).jpeg" alt="Photo 19" draggable="false"></button>
+                <button class="phone-photo" type="button"><img src="assets/phone-apps/photos/pic (20).jpeg" alt="Photo 20" draggable="false"></button>
+                <button class="phone-photo" type="button"><img src="assets/phone-apps/photos/pic (21).jpeg" alt="Photo 21" draggable="false"></button>
+                <button class="phone-photo" type="button"><img src="assets/phone-apps/photos/pic (22).jpeg" alt="Photo 22" draggable="false"></button>
+                <button class="phone-photo" type="button"><img src="assets/phone-apps/photos/pic (23).jpeg" alt="Photo 23" draggable="false"></button>
+              </div>
+            </div>
+            <img class="phone-library-template" src="assets/phone-apps/photo-template.png" alt="" draggable="false">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="photo-lightbox" id="photo-lightbox" role="dialog" aria-modal="false" aria-hidden="true" aria-label="Photo">
+    <button class="photo-lightbox-close" type="button" aria-label="Close">
+      <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
+        <path d="M7 7l14 14M21 7L7 21" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"></path>
+      </svg>
+    </button>
+    <button class="photo-lightbox-nav photo-lightbox-prev" type="button" aria-label="Previous photo">
+      <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
+        <path d="M17.5 6.5 10 14l7.5 7.5" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </button>
+    <img class="photo-lightbox-img" alt="" draggable="false">
+    <button class="photo-lightbox-nav photo-lightbox-next" type="button" aria-label="Next photo">
+      <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
+        <path d="M10.5 6.5 18 14l-7.5 7.5" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div class="resume-modal" id="resume-modal" role="dialog" aria-modal="false" aria-hidden="true" aria-label="Beverly Li resume">
+    <div class="resume-modal-scene">
+      <div class="resume-modal-pop">
+        <button class="resume-modal-close" type="button" aria-label="Close">
+          <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
+            <path d="M7 7l14 14M21 7L7 21" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"></path>
+          </svg>
+        </button>
+        <a class="resume-download" href="assets/phone-apps/Beverly_Li_Resume.pdf" download="Beverly_Li_Resume.pdf" aria-label="Download PDF">
+          <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
+            <path d="M14 5v12M8.5 12.5 14 18l5.5-5.5M6 22h16" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </a>
+        <div class="resume-viewer">
+          <img class="resume-sheet" src="assets/phone-apps/resume_pic.png" alt="Beverly Li resume" draggable="false">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="entry-intro" id="entry-intro">
+    <video class="entry-intro-video" src="wide/Final_Intro_4.mp4" autoplay muted playsinline preload="auto" disablepictureinpicture></video>
+    <div class="entry-intro-veil" aria-hidden="true"></div>
+    <button class="entry-intro-skip" type="button" aria-label="Skip intro"><span>SKIP</span></button>
+  </div>
+
+  <script src="script.js?v=67"></script>
+  <script src="components/laptop/laptop.js?v=103"></script>
+</body>
+</html>
