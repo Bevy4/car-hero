@@ -35,7 +35,54 @@ function lockPlayback(video) {
   else video.addEventListener("canplay", start, { once: true });
 }
 
-if (!mobilePortrait) [dayRoad, nightRoad].forEach(lockPlayback);
+let roadBlocked = false;
+
+function attachRoadSource(video) {
+  if (!video || video.getAttribute("src") || !video.dataset.src) return;
+  video.preload = "auto";
+  video.src = video.dataset.src;
+}
+
+function playRoad(video) {
+  if (!video) return;
+  attachRoadSource(video);
+  video.muted = true;
+  video.defaultMuted = true;
+  video.playsInline = true;
+  video.setAttribute("muted", "");
+  video.setAttribute("playsinline", "");
+  video.setAttribute("webkit-playsinline", "");
+  const pending = video.play();
+  if (!pending || typeof pending.catch !== "function") return;
+  pending.then(() => {
+    roadBlocked = false;
+  }).catch((error) => {
+    if (error && (error.name === "NotAllowedError" || error.name === "AbortError")) roadBlocked = true;
+  });
+}
+
+function syncMobileRoads() {
+  if (!mobilePortrait || !stage) return;
+  const night = stage.classList.contains("night");
+  const active = night ? nightRoad : dayRoad;
+  const idle = night ? dayRoad : nightRoad;
+  if (idle && idle !== active) {
+    try { idle.pause(); } catch (error) {}
+  }
+  playRoad(active);
+}
+
+if (mobilePortrait) {
+  syncMobileRoads();
+  const resumeRoad = () => {
+    if (!roadBlocked) return;
+    syncMobileRoads();
+  };
+  window.addEventListener("pointerdown", resumeRoad, { passive: true });
+  window.addEventListener("touchstart", resumeRoad, { passive: true });
+} else {
+  [dayRoad, nightRoad].forEach(lockPlayback);
+}
 
 function fitCanvas(canvas) {
   const rect = canvas.getBoundingClientRect();
@@ -135,6 +182,7 @@ if (mobileVisorHit && stage) {
   mobileVisorHit.addEventListener("click", () => {
     const on = stage.classList.toggle("night");
     mobileVisorHit.setAttribute("aria-pressed", String(on));
+    syncMobileRoads();
   });
 }
 

@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manjari:wght@400;700&display=swap">
-  <link rel="stylesheet" href="styles.css?v=129">
+  <link rel="stylesheet" href="styles.css?v=130">
   <link rel="stylesheet" href="components/laptop/laptop.css?v=96">
 </head>
 <body>
@@ -15,10 +15,10 @@
     <h1 class="sr-only">Vintage car interior</h1>
     <div class="stage" id="stage">
       <div class="road-mode day-road">
-        <video class="road-video" id="day-road" data-src="assets/bg-day-road.mp4?v=2" loop muted playsinline preload="none"></video>
+        <video class="road-video" id="day-road" src="assets/bg-day-road.mp4?v=2" poster="assets/mobile/road-poster-day.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto"></video>
       </div>
       <div class="road-mode night-road">
-        <video class="road-video" id="night-road" data-src="assets/bg-night-road.mp4" loop muted playsinline preload="none"></video>
+        <video class="road-video" id="night-road" data-src="assets/bg-night-road.mp4" poster="assets/mobile/road-poster-night.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto"></video>
       </div>
       <img class="mobile-only mobile-base" src="assets/mobile/mobile-layout.png" alt="" draggable="false">
       <img class="mobile-only mobile-eyes" src="assets/mobile/mobile-prop-night-eyes.png" alt="" draggable="false">
@@ -369,7 +369,7 @@
     <button class="entry-intro-skip" type="button" aria-label="Skip intro"><span>SKIP</span></button>
   </div>
 
-  <script src="script.js?v=85"></script>
+  <script src="script.js?v=86"></script>
   <script src="components/laptop/laptop.js?v=104"></script>
 </body>
 </html>

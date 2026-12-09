@@ -2363,12 +2363,24 @@ body {
     -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
   }
 
+  .viewport {
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    background: transparent;
+    background-image: none;
+  }
+
   .stage {
     left: 50%;
     top: 50%;
-    width: min(100%, calc(100vh * 780 / 1688));
-    width: min(100%, calc(100dvh * 780 / 1688));
-    height: min(100%, calc(100vw * 1688 / 780));
+    width: max(100%, calc(100vh * 780 / 1688));
+    width: max(100%, calc(100dvh * 780 / 1688));
+    height: max(100vh, calc(100vw * 1688 / 780));
+    height: max(100dvh, calc(100vw * 1688 / 780));
+    margin: 0;
+    padding: 0;
+    border: 0;
     transform: translate(-50%, -50%);
     background: transparent;
   }
@@ -2381,15 +2393,15 @@ body {
   }
 
   .road-video {
-    inset: auto;
+    inset: 0;
+    left: 0;
     top: 0;
-    bottom: 0;
-    left: 50%;
-    width: calc(100dvh * 16 / 9);
+    width: 100%;
     height: 100%;
-    margin: 0 0 0 calc(100dvh * -8 / 9);
+    margin: 0;
     max-width: none;
-    object-fit: fill;
+    object-fit: cover;
+    object-position: center center;
     transform: none;
     background: transparent;
     background-color: transparent;
