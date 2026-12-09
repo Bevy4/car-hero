@@ -279,6 +279,12 @@ body {
   );
 }
 
+.sticker-peel-mobile .sticker-back,
+.sticker-peel-mobile .sticker-crease-mask {
+  -webkit-mask-image: url("assets/mobile/mobile-sticker-name.png");
+  mask-image: url("assets/mobile/mobile-sticker-name.png");
+}
+
 .stage.night .sticker-peel,
 .stage.sticker-peeled .sticker-peel {
   opacity: 0;
@@ -798,6 +804,16 @@ body {
   }
   50% {
     transform: rotate(-1.1deg);
+  }
+}
+
+@keyframes mobile-id-sway {
+  0%,
+  100% {
+    transform: translate3d(4px, 0, 0) rotate(-0.35deg);
+  }
+  50% {
+    transform: translate3d(4px, 0, 0) rotate(-2.6deg);
   }
 }
 
@@ -2019,7 +2035,8 @@ body {
   body:has(.aca-modal.is-closing) .rotate-hint,
   body:has(.resume-view-modal.is-open) .rotate-hint,
   body:has(.resume-view-modal.is-closing) .rotate-hint,
-  body:has(.photo-lightbox.is-open) .rotate-hint {
+  body:has(.photo-lightbox.is-open) .rotate-hint,
+  body:has(.projects-modal.is-open) .rotate-hint {
     display: none;
   }
 }
@@ -2250,6 +2267,13 @@ body {
   .glove-note-close,
   .phone-app img,
   .phone-photo img,
+  .mobile-meter,
+  .mobile-menu-closed,
+  .mobile-menu-open,
+  .mobile-pulse,
+  .projects-modal,
+  .projects-modal::before,
+  .project-exp,
   .photo-lightbox,
   .photo-lightbox::before,
   .photo-lightbox-close,
@@ -2268,4 +2292,813 @@ body {
     transition: none;
     transform: none;
   }
+
+  .projects-modal.is-shown .project-layer,
+  .projects-modal.is-shown .project-hit {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.mobile-only {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+@media (max-width: 700px), (orientation: landscape) and (max-height: 520px) {
+  .entry-intro {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) and (orientation: portrait) {
+  html,
+  body,
+  .viewport,
+  .stage,
+  .mobile-cover,
+  .mobile-hotspots,
+  .mobile-id-sway,
+  .sticker-peel-mobile,
+  .mobile-visor-hit,
+  .mobile-id-hit,
+  .mobile-phone-hit,
+  .mobile-projects-hit,
+  .mobile-menu-projects,
+  .sticker-peel-mobile .hit-sticker {
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+  }
+
+  .stage {
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    transform: none;
+  }
+
+  .stage .road-mode {
+    z-index: 1;
+    overflow: hidden;
+    background: transparent;
+    background-color: transparent;
+  }
+
+  .road-video {
+    inset: auto;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: calc(100dvh * 16 / 9);
+    height: 100%;
+    margin: 0 0 0 calc(100dvh * -8 / 9);
+    max-width: none;
+    object-fit: fill;
+    transform: none;
+    background: transparent;
+    background-color: transparent;
+  }
+
+  .day-road {
+    transition: opacity 0.6s ease;
+  }
+
+  .stage.night .day-road {
+    opacity: 0;
+  }
+
+  .stage > :not(.road-mode):not(.mobile-only) {
+    display: none;
+  }
+
+  .mobile-only {
+    display: block;
+    z-index: 2;
+    object-fit: cover;
+    object-position: center center;
+  }
+
+  .mobile-eyes,
+  .mobile-visor {
+    transition: none;
+  }
+
+  .mobile-eyes,
+  .mobile-rear {
+    z-index: 3;
+    opacity: 0;
+  }
+
+  .mobile-rear {
+    transition: opacity 0.35s ease;
+  }
+
+  .mobile-visor {
+    z-index: 4;
+    opacity: 1;
+  }
+
+  .stage.night .mobile-eyes,
+  .stage.night .mobile-rear {
+    opacity: 1;
+  }
+
+  .stage.night .mobile-visor {
+    opacity: 0;
+  }
+
+  .stage.night .mobile-base,
+  .stage.night .mobile-eyes,
+  .stage.night .mobile-id,
+  .stage.night .mobile-projects {
+    filter: brightness(0.72) saturate(0.9);
+  }
+
+  .mobile-visor-hit {
+    inset: auto;
+    top: 11%;
+    left: 0;
+    width: 100%;
+    height: 34%;
+    z-index: 5;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    background-color: transparent;
+    box-shadow: none;
+    appearance: none;
+    -webkit-appearance: none;
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+
+  .mobile-visor-hit:hover,
+  .mobile-visor-hit:focus,
+  .mobile-visor-hit:focus-visible,
+  .mobile-visor-hit:focus:active,
+  .mobile-visor-hit:active {
+    background: transparent;
+    background-color: transparent;
+    background-image: none;
+    border-color: transparent;
+    outline: none;
+    outline-offset: 0;
+    box-shadow: none;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+    transition: none;
+  }
+
+  .stage.night .mobile-visor-hit {
+    top: 6%;
+    height: 12%;
+  }
+
+  .sticker-peel.sticker-peel-mobile {
+    inset: 0;
+    width: max(100%, calc(100dvh * 780 / 1688));
+    height: max(100%, calc(100vw * 1688 / 780));
+    margin: auto;
+    transform: none;
+    z-index: 6;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+  }
+
+  .sticker-peel-mobile .hit-sticker {
+    left: 56.4103%;
+    top: 19.9052%;
+    width: 20.8974%;
+    height: 9.1232%;
+  }
+
+  .mobile-cover.mobile-only {
+    inset: 0;
+    width: max(100%, calc(100dvh * 780 / 1688));
+    height: max(100%, calc(100vw * 1688 / 780));
+    margin: auto;
+    transform: none;
+    pointer-events: none;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+  }
+
+  .mobile-id-sway {
+    z-index: 4;
+  }
+
+  .mobile-id-swing {
+    position: absolute;
+    inset: 0;
+    transform-origin: 100% 36.49%;
+    animation-name: mobile-id-sway;
+    animation-duration: 4.2s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-fill-mode: both;
+    pointer-events: none;
+  }
+
+  .mobile-id-swing > .mobile-id {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    pointer-events: none;
+  }
+
+  .mobile-only.mobile-projects {
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  .mobile-hotspots {
+    z-index: 7;
+  }
+
+  .mobile-id-hit,
+  .mobile-phone-hit,
+  .mobile-projects-hit,
+  .sticker-peel-mobile .hit-sticker {
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+    -webkit-touch-callout: none;
+    transition: none;
+  }
+
+  .mobile-id-hit,
+  .mobile-phone-hit,
+  .mobile-projects-hit {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    background-color: transparent;
+    background-image: none;
+    box-shadow: none;
+    appearance: none;
+    -webkit-appearance: none;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+    cursor: pointer;
+    pointer-events: auto;
+    outline: none;
+  }
+
+  .mobile-id-hit:hover,
+  .mobile-id-hit:focus,
+  .mobile-id-hit:focus-visible,
+  .mobile-id-hit:focus:active,
+  .mobile-id-hit:active,
+  .mobile-phone-hit:hover,
+  .mobile-phone-hit:focus,
+  .mobile-phone-hit:focus-visible,
+  .mobile-phone-hit:focus:active,
+  .mobile-phone-hit:active,
+  .mobile-projects-hit:hover,
+  .mobile-projects-hit:focus,
+  .mobile-projects-hit:focus-visible,
+  .mobile-projects-hit:focus:active,
+  .mobile-projects-hit:active,
+  .mobile-visor-hit:hover,
+  .mobile-visor-hit:focus,
+  .mobile-visor-hit:focus-visible,
+  .mobile-visor-hit:focus:active,
+  .mobile-visor-hit:active,
+  .sticker-peel-mobile .hit-sticker:hover,
+  .sticker-peel-mobile .hit-sticker:focus,
+  .sticker-peel-mobile .hit-sticker:focus-visible,
+  .sticker-peel-mobile .hit-sticker:focus:active,
+  .sticker-peel-mobile .hit-sticker:active {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border-color: transparent;
+    outline: none !important;
+    outline-offset: 0;
+    box-shadow: none !important;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0) !important;
+    transition: none;
+  }
+
+  .mobile-id-hit::-moz-focus-inner,
+  .mobile-phone-hit::-moz-focus-inner,
+  .mobile-visor-hit::-moz-focus-inner {
+    border: 0;
+    padding: 0;
+  }
+
+  .mobile-id-hit {
+    left: 82.6923%;
+    top: 36.3152%;
+    width: 17.3077%;
+    height: 16.5284%;
+  }
+
+  .mobile-phone-hit {
+    left: 78.4615%;
+    top: 56.872%;
+    z-index: 3;
+    width: 21.5385%;
+    height: 15.9953%;
+  }
+
+  .mobile-projects-hit {
+    left: 33.5897%;
+    top: 50.2962%;
+    z-index: 2;
+    width: 48.3333%;
+    height: 7.4052%;
+  }
+
+  .mobile-only.mobile-meter {
+    z-index: 3;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+
+  .stage.night .mobile-meter {
+    opacity: 1;
+  }
+
+  .mobile-only.mobile-menu-closed,
+  .mobile-only.mobile-menu-open {
+    z-index: 8;
+    pointer-events: none;
+    transition: opacity 0.45s ease;
+  }
+
+  .mobile-menu-open {
+    opacity: 0;
+  }
+
+  .stage.menu-open .mobile-menu-closed {
+    opacity: 0;
+  }
+
+  .stage.menu-open .mobile-menu-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .mobile-menu-anchor {
+    z-index: 10;
+  }
+
+  .mobile-menu-hit {
+    position: absolute;
+    left: 86.1538%;
+    top: 4.2654%;
+    width: 11.2821%;
+    height: 4.6209%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    background-color: transparent;
+    box-shadow: none;
+    appearance: none;
+    -webkit-appearance: none;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+    outline: none;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: none;
+  }
+
+  .mobile-menu-hit:hover,
+  .mobile-menu-hit:focus,
+  .mobile-menu-hit:focus-visible,
+  .mobile-menu-hit:focus:active,
+  .mobile-menu-hit:active,
+  .mobile-menu-profile:hover,
+  .mobile-menu-profile:focus,
+  .mobile-menu-profile:focus-visible,
+  .mobile-menu-profile:active,
+  .mobile-menu-projects:hover,
+  .mobile-menu-projects:focus,
+  .mobile-menu-projects:focus-visible,
+  .mobile-menu-projects:active,
+  .mobile-menu-contact:hover,
+  .mobile-menu-contact:focus,
+  .mobile-menu-contact:focus-visible,
+  .mobile-menu-contact:active,
+  .mobile-contact-link:focus,
+  .mobile-contact-link:focus-visible,
+  .mobile-contact-link:active,
+  .mobile-contact-backdrop:focus,
+  .mobile-contact-backdrop:active {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border-color: transparent;
+    outline: none !important;
+    outline-offset: 0;
+    box-shadow: none !important;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0) !important;
+    transition: none;
+  }
+
+  .mobile-menu-profile,
+  .mobile-menu-projects,
+  .mobile-menu-contact {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: transparent;
+    font-size: 0;
+    box-shadow: none;
+    appearance: none;
+    -webkit-appearance: none;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+    outline: none;
+    cursor: pointer;
+    pointer-events: none;
+  }
+
+  .stage.menu-open .mobile-menu-profile,
+  .stage.menu-open .mobile-menu-projects,
+  .stage.menu-open .mobile-menu-contact {
+    pointer-events: auto;
+  }
+
+  .mobile-menu-profile {
+    left: 35.8974%;
+    top: 17.7725%;
+    width: 28.2051%;
+    height: 4.1469%;
+  }
+
+  .mobile-menu-projects {
+    left: 33.3333%;
+    top: 27.2512%;
+    width: 33.3333%;
+    height: 4.1469%;
+  }
+
+  .mobile-menu-contact {
+    left: 33.3333%;
+    top: 36.7299%;
+    width: 33.3333%;
+    height: 4.1469%;
+  }
+
+  .mobile-only.mobile-contact {
+    z-index: 12;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+
+  .mobile-contact.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .mobile-contact-backdrop {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+  }
+
+  .mobile-contact-frame {
+    position: absolute;
+    inset: 0;
+    width: max(100%, calc(100dvh * 780 / 1688));
+    height: max(100%, calc(100vw * 1688 / 780));
+    margin: auto;
+    pointer-events: none;
+  }
+
+  .mobile-contact-art,
+  .mobile-contact-card {
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .mobile-contact-art {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+  }
+
+  .mobile-contact-card {
+    left: 7.1795%;
+    top: 45.7346%;
+    width: 87.1795%;
+    height: 33.4716%;
+    pointer-events: auto;
+  }
+
+  .mobile-contact-link {
+    position: absolute;
+    z-index: 1;
+    color: transparent;
+    font-size: 0;
+    text-decoration: none;
+    cursor: pointer;
+    pointer-events: auto;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+  }
+
+  .mobile-contact-email {
+    left: 26.9231%;
+    top: 58.0569%;
+    width: 60.2564%;
+    height: 2.9621%;
+  }
+
+  .mobile-contact-linkedin {
+    left: 12.8205%;
+    top: 66.5877%;
+    width: 20.5128%;
+    height: 2.8436%;
+  }
+
+  .mobile-contact-instagram {
+    left: 12.8205%;
+    top: 72.5118%;
+    width: 25.641%;
+    height: 2.7251%;
+  }
+
+  .mobile-only.mobile-pulse {
+    z-index: 6;
+    object-fit: cover;
+    pointer-events: none;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+  }
+
+  .mobile-id-swing > .mobile-pulse-id {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    pointer-events: none;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+  }
+
+  .stage.night .mobile-pulse-visor {
+    visibility: hidden;
+  }
+}
+
+body:not(.mobile-pulses-live) .mobile-pulse {
+  opacity: 0 !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+.mobile-pulse {
+  opacity: 0;
+  pointer-events: none;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+
+.mobile-pulse.is-anim {
+  transition: opacity 0.4s ease-in-out;
+}
+
+.mobile-pulse.is-on {
+  opacity: 1;
+}
+
+.projects-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.projects-modal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.projects-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.projects-modal.is-open::before {
+  transition: opacity 0.35s ease;
+}
+
+.projects-modal.is-shown::before {
+  opacity: 1;
+}
+
+.projects-modal-close {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  opacity: 0;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+  transition: opacity 0.35s ease, transform 0.2s ease;
+}
+
+.projects-modal.is-shown .projects-modal-close {
+  opacity: 0.92;
+}
+
+.projects-modal-close svg {
+  display: block;
+  width: 28px;
+  height: 28px;
+}
+
+.projects-modal-close path {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+.projects-modal-close:hover {
+  transform: scale(1.08);
+  opacity: 1;
+}
+
+.projects-modal-close:focus,
+.projects-modal-close:focus-visible,
+.projects-modal-close:active {
+  background: transparent;
+  outline: none;
+  box-shadow: none;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+
+.projects-stack {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  width: min(100vw, calc(100dvh * 780 / 1688));
+  height: min(100dvh, calc(100vw * 1688 / 780));
+  transform: translate(-50%, -50%);
+}
+
+.project-layer,
+.project-hit {
+  opacity: 0;
+  transform: translateY(72px);
+}
+
+.project-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.project-hit {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+  cursor: pointer;
+  pointer-events: none;
+  outline: none;
+}
+
+.projects-modal.is-shown .project-hit {
+  pointer-events: auto;
+}
+
+.projects-modal.is-expanded .project-hit {
+  pointer-events: none;
+}
+
+.project-hit:hover,
+.project-hit:focus,
+.project-hit:focus-visible,
+.project-hit:active {
+  background: transparent !important;
+  outline: none !important;
+  box-shadow: none !important;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0) !important;
+}
+
+.project-hit-aca {
+  left: 12.0513%;
+  top: 13.2701%;
+  width: 75.641%;
+  height: 23.4597%;
+}
+
+.project-hit-ogm {
+  left: 12.0513%;
+  top: 40.7583%;
+  width: 75.641%;
+  height: 23.5782%;
+}
+
+.project-hit-bd {
+  left: 12.0513%;
+  top: 68.3649%;
+  width: 75.641%;
+  height: 23.5782%;
+}
+
+.projects-modal.is-shown .project-layer-aca,
+.projects-modal.is-shown .project-hit-aca {
+  animation: project-card-rise 0.62s cubic-bezier(0.22, 0.8, 0.28, 1) 0.04s both;
+}
+
+.projects-modal.is-shown .project-layer-ogm,
+.projects-modal.is-shown .project-hit-ogm {
+  animation: project-card-rise 0.62s cubic-bezier(0.22, 0.8, 0.28, 1) 0.22s both;
+}
+
+.projects-modal.is-shown .project-layer-bd,
+.projects-modal.is-shown .project-hit-bd {
+  animation: project-card-rise 0.62s cubic-bezier(0.22, 0.8, 0.28, 1) 0.4s both;
+}
+
+@keyframes project-card-rise {
+  from {
+    opacity: 0;
+    transform: translateY(72px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.project-exp {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  overflow: auto;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(28px);
+  transition: opacity 0.4s ease, transform 0.45s ease, visibility 0s linear 0.45s;
+}
+
+.projects-modal.is-expanded .project-exp {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition: opacity 0.4s ease, transform 0.45s ease, visibility 0s linear 0s;
+}
+
+.project-exp-sheet {
+  display: none;
+  width: calc(100% - 20px);
+  height: auto;
+  margin: 64px auto 24px;
+}
+
+.projects-modal[data-project="aca"] .project-exp-aca,
+.projects-modal[data-project="ogm"] .project-exp-ogm,
+.projects-modal[data-project="bd"] .project-exp-bd {
+  display: block;
 }
