@@ -1,6 +1,7 @@
 (function () {
   const hit = document.querySelector(".hit-laptop");
   if (!hit) return;
+  if (window.matchMedia("(max-width: 700px) and (orientation: portrait)").matches) return;
 
   function xpAudio(name) {
     const audio = new Audio("sound/" + encodeURIComponent(name) + ".mp3");
@@ -279,9 +280,9 @@
           "</svg>" +
         "</button>" +
         '<div class="aca-viewer">' +
-          '<img class="aca-sheet" data-file="ACA-exp.png" src="assets/laptop/ACA-exp.png" alt="" draggable="false" hidden>' +
-          '<img class="aca-sheet" data-file="OGM-exp.png" src="assets/laptop/OGM-exp.png" alt="" draggable="false" hidden>' +
-          '<img class="aca-sheet" data-file="BD-exp.png" src="assets/laptop/BD-exp.png" alt="" draggable="false" hidden>' +
+          '<img class="aca-sheet" data-file="ACA-exp.png" data-src="assets/laptop/ACA-exp.png" alt="" draggable="false" hidden>' +
+          '<img class="aca-sheet" data-file="OGM-exp.png" data-src="assets/laptop/OGM-exp.png" alt="" draggable="false" hidden>' +
+          '<img class="aca-sheet" data-file="BD-exp.png" data-src="assets/laptop/BD-exp.png" alt="" draggable="false" hidden>' +
         "</div>" +
       "</div>" +
     "</div>";
@@ -326,13 +327,6 @@
   const acaClose = acaModal.querySelector(".aca-modal-close");
   const acaScene = acaModal.querySelector(".aca-modal-scene");
   const acaSheets = Array.prototype.slice.call(acaModal.querySelectorAll(".aca-sheet"));
-  acaSheets.forEach((img) => {
-    const warm = () => {
-      if (img.decode) img.decode().catch(() => {});
-    };
-    if (img.complete && img.naturalWidth) warm();
-    else img.addEventListener("load", warm, { once: true });
-  });
 
   const closeButton = modal.querySelector(".laptop-modal-close");
   const desktop = modal.querySelector(".laptop-desktop");
@@ -2538,6 +2532,10 @@
     const next = acaSheets.filter((img) => img.dataset.file === file)[0];
     whenCaseStudyHidden().then(() => {
       if (token !== caseStudyToken || !next) return;
+      acaSheets.forEach((img) => {
+        if (img !== next) img.removeAttribute("src");
+      });
+      if (next.dataset.src && next.getAttribute("src") !== next.dataset.src) next.src = next.dataset.src;
       const ready = next.complete && next.naturalWidth ? Promise.resolve() : (next.decode ? next.decode() : Promise.resolve());
       return ready.catch(() => {});
     }).then(() => {

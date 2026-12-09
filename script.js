@@ -2,6 +2,14 @@ const stage = document.getElementById("stage");
 const RATE = 0.75;
 const dayRoad = document.getElementById("day-road");
 const nightRoad = document.getElementById("night-road");
+const mobilePortrait = window.matchMedia("(max-width: 700px) and (orientation: portrait)").matches;
+
+if (!mobilePortrait) {
+  document.querySelectorAll("img[data-src], video[data-src]").forEach((el) => {
+    if (el.classList.contains("project-exp-sheet")) return;
+    if (!el.getAttribute("src") && el.dataset.src) el.src = el.dataset.src;
+  });
+}
 
 let playChain = Promise.resolve();
 
@@ -27,7 +35,7 @@ function lockPlayback(video) {
   else video.addEventListener("canplay", start, { once: true });
 }
 
-[dayRoad, nightRoad].forEach(lockPlayback);
+if (!mobilePortrait) [dayRoad, nightRoad].forEach(lockPlayback);
 
 function fitCanvas(canvas) {
   const rect = canvas.getBoundingClientRect();
@@ -59,7 +67,7 @@ function paintMirrors() {
   requestAnimationFrame(paintMirrors);
 }
 
-requestAnimationFrame(paintMirrors);
+if (!mobilePortrait) requestAnimationFrame(paintMirrors);
 
 function bindToggle(hit, className) {
   if (!hit || !stage) return;
@@ -193,11 +201,26 @@ const projectsModal = document.getElementById("projects-modal");
 const projectsClose = projectsModal ? projectsModal.querySelector(".projects-modal-close") : null;
 const projectExp = projectsModal ? projectsModal.querySelector(".project-exp") : null;
 
+function unloadProjectSheets() {
+  document.querySelectorAll(".project-exp-sheet").forEach((img) => {
+    img.removeAttribute("src");
+  });
+}
+
+function showProjectSheet(id) {
+  document.querySelectorAll(".project-exp-sheet").forEach((img) => {
+    const active = img.classList.contains("project-exp-" + id);
+    if (active && img.dataset.src) img.src = img.dataset.src;
+    else img.removeAttribute("src");
+  });
+}
+
 function openProjects() {
   if (!projectsModal) return;
   closeMobileContact();
   projectsModal.classList.remove("is-expanded");
   delete projectsModal.dataset.project;
+  unloadProjectSheets();
   if (projectExp) projectExp.scrollTop = 0;
   revealModal(projectsModal);
   if (projectsClose) projectsClose.focus();
@@ -206,6 +229,7 @@ function openProjects() {
 function closeProjectSheet() {
   if (!projectsModal) return;
   projectsModal.classList.remove("is-expanded");
+  unloadProjectSheets();
 }
 
 function closeProjects() {
@@ -233,6 +257,7 @@ if (projectsModal) {
   projectsModal.querySelectorAll(".project-hit").forEach((hit) => {
     hit.addEventListener("click", () => {
       projectsModal.dataset.project = hit.dataset.project;
+      showProjectSheet(hit.dataset.project);
       projectsModal.classList.add("is-expanded");
       if (projectExp) projectExp.scrollTop = 0;
     });

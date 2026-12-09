@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manjari:wght@400;700&display=swap">
-  <link rel="stylesheet" href="styles.css?v=128">
+  <link rel="stylesheet" href="styles.css?v=129">
   <link rel="stylesheet" href="components/laptop/laptop.css?v=96">
 </head>
 <body>
@@ -15,10 +15,10 @@
     <h1 class="sr-only">Vintage car interior</h1>
     <div class="stage" id="stage">
       <div class="road-mode day-road">
-        <video class="road-video" id="day-road" src="assets/bg-day-road.mp4?v=2" autoplay loop muted playsinline preload="auto"></video>
+        <video class="road-video" id="day-road" data-src="assets/bg-day-road.mp4?v=2" loop muted playsinline preload="none"></video>
       </div>
       <div class="road-mode night-road">
-        <video class="road-video" id="night-road" src="assets/bg-night-road.mp4" autoplay loop muted playsinline preload="auto"></video>
+        <video class="road-video" id="night-road" data-src="assets/bg-night-road.mp4" loop muted playsinline preload="none"></video>
       </div>
       <img class="mobile-only mobile-base" src="assets/mobile/mobile-layout.png" alt="" draggable="false">
       <img class="mobile-only mobile-eyes" src="assets/mobile/mobile-prop-night-eyes.png" alt="" draggable="false">
@@ -89,12 +89,12 @@
         <div class="mirror-sheen"></div>
       </div>
 
-      <img class="layer interior dimmable" src="wide/day-interior.png" alt="" draggable="false">
-      <img class="layer rear-mirror" src="wide/night-rear-mirror.png" alt="" draggable="false">
-      <img class="layer night-character dimmable" src="wide/overlay-night-character.png" alt="" draggable="false">
-      <img class="layer visor" src="wide/overlay-visor-down.png" alt="" draggable="false">
+      <img class="layer interior dimmable" data-src="wide/day-interior.png" alt="" draggable="false">
+      <img class="layer rear-mirror" data-src="wide/night-rear-mirror.png" alt="" draggable="false">
+      <img class="layer night-character dimmable" data-src="wide/overlay-night-character.png" alt="" draggable="false">
+      <img class="layer visor" data-src="wide/overlay-visor-down.png" alt="" draggable="false">
       <div class="sticker-peel">
-        <img class="layer sticker-name" src="assets/sticker-name.png" alt="" draggable="false">
+        <img class="layer sticker-name" data-src="assets/sticker-name.png" alt="" draggable="false">
         <div class="sticker-back" aria-hidden="true"></div>
         <div class="sticker-crease-mask" aria-hidden="true">
           <div class="sticker-crease"></div>
@@ -102,45 +102,45 @@
       </div>
       <div class="id-card-group">
         <div class="id-hang">
-          <img class="layer id-card dimmable" src="wide/prop-idCard.png" alt="" draggable="false">
-          <img class="layer id-glow" src="wide/prop-idCard-glow.png" alt="" draggable="false">
+          <img class="layer id-card dimmable" data-src="wide/prop-idCard.png" alt="" draggable="false">
+          <img class="layer id-glow" data-src="wide/prop-idCard-glow.png" alt="" draggable="false">
           <div class="slo-hang">
-            <img class="layer sway sway-slo dimmable" src="wide/prop-slobro.png" alt="" draggable="false">
+            <img class="layer sway sway-slo dimmable" data-src="wide/prop-slobro.png" alt="" draggable="false">
           </div>
-          <img class="layer intro-pulse intro-pulse-id" src="wide/intro-id-pulse.png" alt="" draggable="false">
-          <img class="text-id" src="wide/text-id.png?v=3" alt="" draggable="false">
+          <img class="layer intro-pulse intro-pulse-id" data-src="wide/intro-id-pulse.png" alt="" draggable="false">
+          <img class="text-id" data-src="wide/text-id.png?v=3" alt="" draggable="false">
           <div class="hit hit-id" role="button" tabindex="0" aria-label="Open Beverly Li ID card"></div>
         </div>
       </div>
-      <img class="layer stitch dimmable" src="wide/prop-stitch.png" alt="" draggable="false">
-      <img class="layer glove dimmable" src="wide/prop-opened-glove.png" alt="" draggable="false">
+      <img class="layer stitch dimmable" data-src="wide/prop-stitch.png" alt="" draggable="false">
+      <img class="layer glove dimmable" data-src="wide/prop-opened-glove.png" alt="" draggable="false">
 
-      <img class="layer gauges" src="wide/night-gauges-glow.png" alt="" draggable="false">
-      <img class="layer radio" src="wide/prop-radio-active.png" alt="" draggable="false">
-      <img class="layer btn-glow btn-play" src="wide/play-pause.png" alt="" draggable="false">
-      <img class="layer btn-glow btn-skip" src="wide/skip-song.png" alt="" draggable="false">
-      <img class="layer phone-glow" src="wide/prop-phone-glow.png" alt="" draggable="false">
-      <img class="text-phone" src="wide/text-phone.png?v=3" alt="" draggable="false">
-      <img class="text-on-off" src="wide/text-on-off.png?v=3" alt="" draggable="false">
-      <img class="text-skip" src="wide/text-skip.png?v=3" alt="" draggable="false">
-      <img class="text-stuff" src="wide/text-stuff.png?v=3" alt="" draggable="false">
-      <img class="text-projects" src="wide/text-projects.png?v=3" alt="" draggable="false">
-      <img class="layer laptop-glow" src="wide/prop-laptop-glow.png" alt="" draggable="false">
-      <img class="layer state-glow visor-up-glow" src="wide/prop-visor-up-glow.png" alt="" draggable="false">
-      <img class="layer state-glow visor-down-glow" src="wide/prop-visor-down-glow.png" alt="" draggable="false">
-      <img class="layer state-glow glove-closed-glow" src="wide/prop-glove-glow.png" alt="" draggable="false">
-      <img class="layer state-glow glove-open-glow" src="wide/prop-glove-open-glow.png" alt="" draggable="false">
-      <img class="layer intro-pulse" src="wide/intro-visor-pulse.png" alt="" draggable="false">
-      <img class="layer intro-pulse" src="wide/intro-phone-pulse.png" alt="" draggable="false">
-      <img class="layer intro-pulse" src="wide/intro-play-pulse.png" alt="" draggable="false">
-      <img class="layer intro-pulse" src="wide/intro-laptop-pulse.png" alt="" draggable="false">
-      <img class="layer intro-pulse" src="wide/intro-glove-pulse.png" alt="" draggable="false">
-      <img class="visor-tab tab-profile" src="wide/tab-profile.png" alt="" draggable="false">
-      <img class="visor-tab tab-project" src="wide/tab-project.png" alt="" draggable="false">
-      <img class="visor-tab tab-contact" src="wide/tab-contact.png" alt="" draggable="false">
-      <img class="visor-tab tab-profile tab-profile-hover" src="wide/tab-profile-hover.png" alt="" draggable="false">
-      <img class="visor-tab tab-project tab-project-hover" src="wide/tab-project-hover.png" alt="" draggable="false">
-      <img class="visor-tab tab-contact tab-contact-hover" src="wide/tab-contact-hover.png" alt="" draggable="false">
+      <img class="layer gauges" data-src="wide/night-gauges-glow.png" alt="" draggable="false">
+      <img class="layer radio" data-src="wide/prop-radio-active.png" alt="" draggable="false">
+      <img class="layer btn-glow btn-play" data-src="wide/play-pause.png" alt="" draggable="false">
+      <img class="layer btn-glow btn-skip" data-src="wide/skip-song.png" alt="" draggable="false">
+      <img class="layer phone-glow" data-src="wide/prop-phone-glow.png" alt="" draggable="false">
+      <img class="text-phone" data-src="wide/text-phone.png?v=3" alt="" draggable="false">
+      <img class="text-on-off" data-src="wide/text-on-off.png?v=3" alt="" draggable="false">
+      <img class="text-skip" data-src="wide/text-skip.png?v=3" alt="" draggable="false">
+      <img class="text-stuff" data-src="wide/text-stuff.png?v=3" alt="" draggable="false">
+      <img class="text-projects" data-src="wide/text-projects.png?v=3" alt="" draggable="false">
+      <img class="layer laptop-glow" data-src="wide/prop-laptop-glow.png" alt="" draggable="false">
+      <img class="layer state-glow visor-up-glow" data-src="wide/prop-visor-up-glow.png" alt="" draggable="false">
+      <img class="layer state-glow visor-down-glow" data-src="wide/prop-visor-down-glow.png" alt="" draggable="false">
+      <img class="layer state-glow glove-closed-glow" data-src="wide/prop-glove-glow.png" alt="" draggable="false">
+      <img class="layer state-glow glove-open-glow" data-src="wide/prop-glove-open-glow.png" alt="" draggable="false">
+      <img class="layer intro-pulse" data-src="wide/intro-visor-pulse.png" alt="" draggable="false">
+      <img class="layer intro-pulse" data-src="wide/intro-phone-pulse.png" alt="" draggable="false">
+      <img class="layer intro-pulse" data-src="wide/intro-play-pulse.png" alt="" draggable="false">
+      <img class="layer intro-pulse" data-src="wide/intro-laptop-pulse.png" alt="" draggable="false">
+      <img class="layer intro-pulse" data-src="wide/intro-glove-pulse.png" alt="" draggable="false">
+      <img class="visor-tab tab-profile" data-src="wide/tab-profile.png" alt="" draggable="false">
+      <img class="visor-tab tab-project" data-src="wide/tab-project.png" alt="" draggable="false">
+      <img class="visor-tab tab-contact" data-src="wide/tab-contact.png" alt="" draggable="false">
+      <img class="visor-tab tab-profile tab-profile-hover" data-src="wide/tab-profile-hover.png" alt="" draggable="false">
+      <img class="visor-tab tab-project tab-project-hover" data-src="wide/tab-project-hover.png" alt="" draggable="false">
+      <img class="visor-tab tab-contact tab-contact-hover" data-src="wide/tab-contact-hover.png" alt="" draggable="false">
 
       <div class="hit hit-visor" role="button" tabindex="0" aria-pressed="false" aria-label="Driver sun visor. Toggle day and night."></div>
       <div class="hit hit-sticker" role="button" tabindex="0" aria-label="Drag to peel name sticker"></div>
@@ -154,7 +154,7 @@
       <div class="hit hit-tab-contact" role="button" tabindex="0" aria-label="Contact"></div>
       <div class="contact-pop" id="contact-pop" role="dialog" aria-modal="false" aria-hidden="true" aria-label="Contact">
         <button class="contact-pop-backdrop" type="button" aria-label="Close contact"></button>
-        <img class="contact-pop-art" src="wide/contact-pop-up.png" alt="" draggable="false">
+        <img class="contact-pop-art" data-src="wide/contact-pop-up.png" alt="" draggable="false">
         <div class="contact-pop-card"></div>
         <a class="contact-pop-link contact-pop-email" href="mailto:beverlyruanli@hotmail.com?subject=Contact%20Designer!">beverlyruanli@hotmail.com</a>
         <a class="contact-pop-link contact-pop-linkedin" href="https://www.linkedin.com/in/beverly-ruan-li-product-designer/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -352,9 +352,9 @@
       <button class="project-hit project-hit-bd" type="button" data-project="bd" aria-label="Blind Dog Coffee"></button>
     </div>
     <div class="project-exp">
-      <img class="project-exp-sheet project-exp-aca" src="assets/laptop/ACA-exp.png" alt="Architectural Construction Alliance" draggable="false">
-      <img class="project-exp-sheet project-exp-ogm" src="assets/laptop/OGM-exp.png" alt="Ocean Gate Ministries" draggable="false">
-      <img class="project-exp-sheet project-exp-bd" src="assets/laptop/BD-exp.png" alt="Blind Dog Coffee" draggable="false">
+      <img class="project-exp-sheet project-exp-aca" data-src="assets/laptop/ACA-exp.png" alt="Architectural Construction Alliance" draggable="false">
+      <img class="project-exp-sheet project-exp-ogm" data-src="assets/laptop/OGM-exp.png" alt="Ocean Gate Ministries" draggable="false">
+      <img class="project-exp-sheet project-exp-bd" data-src="assets/laptop/BD-exp.png" alt="Blind Dog Coffee" draggable="false">
     </div>
     <button class="projects-modal-close" type="button" aria-label="Close">
       <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
@@ -364,12 +364,12 @@
   </div>
 
   <div class="entry-intro" id="entry-intro">
-    <video class="entry-intro-video" src="wide/Final_Intro_4.mp4" autoplay muted playsinline preload="auto" disablepictureinpicture></video>
+    <video class="entry-intro-video" data-src="wide/Final_Intro_4.mp4" autoplay muted playsinline preload="auto" disablepictureinpicture></video>
     <div class="entry-intro-veil" aria-hidden="true"></div>
     <button class="entry-intro-skip" type="button" aria-label="Skip intro"><span>SKIP</span></button>
   </div>
 
-  <script src="script.js?v=84"></script>
-  <script src="components/laptop/laptop.js?v=103"></script>
+  <script src="script.js?v=85"></script>
+  <script src="components/laptop/laptop.js?v=104"></script>
 </body>
 </html>
