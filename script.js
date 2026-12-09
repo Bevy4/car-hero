@@ -1933,20 +1933,3 @@ document.addEventListener("keydown", (event) => {
   clearPulses();
   armAfterLoad();
 })();
-
-(function initRotateHint() {
-  const hint = document.getElementById("rotate-hint");
-  if (!hint) return;
-  const dismiss = hint.querySelector(".rotate-hint-dismiss");
-  const storageKey = "carHeroRotateHintDismissed";
-  try {
-    if (window.sessionStorage.getItem(storageKey) === "1") hint.classList.add("is-dismissed");
-  } catch (error) {}
-  if (!dismiss) return;
-  dismiss.addEventListener("click", () => {
-    hint.classList.add("is-dismissed");
-    try {
-      window.sessionStorage.setItem(storageKey, "1");
-    } catch (error) {}
-  });
-})();

@@ -1955,92 +1955,6 @@ body {
   }
 }
 
-.rotate-hint {
-  display: none;
-}
-
-@media (max-width: 700px) and (orientation: portrait) {
-  .rotate-hint {
-    position: fixed;
-    z-index: 30;
-    left: max(12px, env(safe-area-inset-left));
-    right: max(12px, env(safe-area-inset-right));
-    bottom: max(14px, env(safe-area-inset-bottom));
-    display: flex;
-    justify-content: center;
-    width: auto;
-    margin: 0;
-    pointer-events: none;
-  }
-
-  .rotate-hint-dismiss {
-    pointer-events: auto;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    width: min(440px, 100%);
-    margin: 0;
-    padding: 8px 6px 8px 14px;
-    border: 1px solid rgba(244, 239, 230, 0.32);
-    border-radius: 16px;
-    background: rgba(28, 20, 16, 0.92);
-    color: #f4efe6;
-    font-family: "Manjari", Georgia, serif;
-    font-size: 15px;
-    line-height: 1.35;
-    text-align: left;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-    cursor: pointer;
-  }
-
-  .rotate-hint-icon {
-    flex: 0 0 28px;
-    display: block;
-  }
-
-  .rotate-hint-text {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .rotate-hint-x {
-    flex: 0 0 44px;
-    width: 44px;
-    height: 44px;
-    display: grid;
-    place-items: center;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 28px;
-    line-height: 1;
-  }
-
-  .rotate-hint-dismiss:hover,
-  .rotate-hint-dismiss:focus-visible {
-    background: rgba(48, 34, 26, 0.96);
-  }
-
-  .rotate-hint-dismiss:focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: 3px;
-  }
-
-  .rotate-hint.is-dismissed,
-  body:has(#entry-intro) .rotate-hint,
-  body:has(.id-modal.is-open) .rotate-hint,
-  body:has(.glove-modal.is-open) .rotate-hint,
-  body:has(.phone-modal.is-open) .rotate-hint,
-  body:has(.resume-modal.is-open) .rotate-hint,
-  body:has(.laptop-modal.is-open) .rotate-hint,
-  body:has(.aca-modal.is-open) .rotate-hint,
-  body:has(.aca-modal.is-closing) .rotate-hint,
-  body:has(.resume-view-modal.is-open) .rotate-hint,
-  body:has(.resume-view-modal.is-closing) .rotate-hint,
-  body:has(.photo-lightbox.is-open) .rotate-hint,
-  body:has(.projects-modal.is-open) .rotate-hint {
-    display: none;
-  }
-}
-
 @media (max-width: 900px) and (orientation: portrait) {
   .id-flip-zone {
     inset: -20px;
@@ -2367,17 +2281,21 @@ body {
     padding: 0;
     border: 0;
     overflow: hidden;
-    background: transparent;
-    background-image: none;
+    background-color: #9e7e67;
+    background-image: linear-gradient(to bottom, #9e7e67 0%, #2b221e 100%);
   }
 
   .stage {
     left: 50%;
     top: 50%;
-    width: max(100%, calc(100vh * 780 / 1688));
-    width: max(100%, calc(100dvh * 780 / 1688));
-    height: max(100vh, calc(100vw * 1688 / 780));
-    height: max(100dvh, calc(100vw * 1688 / 780));
+    aspect-ratio: 390 / 844;
+    width: min(100vw, calc(100vh * 390 / 844));
+    width: min(100vw, calc(100dvh * 390 / 844));
+    height: min(100vh, calc(100vw * 844 / 390));
+    height: min(100dvh, calc(100vw * 844 / 390));
+    max-width: 100vw;
+    max-height: 100vh;
+    max-height: 100dvh;
     margin: 0;
     padding: 0;
     border: 0;
