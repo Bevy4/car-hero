@@ -2892,6 +2892,129 @@ body:not(.mobile-pulses-live) .mobile-pulse {
   opacity: 1;
 }
 
+@media (max-width: 700px) and (orientation: portrait) {
+  .mobile-pulse-visor-night {
+    visibility: hidden;
+  }
+
+  .stage:not(.night):has(.mobile-visor-hit:hover) .mobile-pulse-visor,
+  .stage:not(.night):has(.mobile-visor-hit:active) .mobile-pulse-visor,
+  .stage:not(.night):has(.mobile-visor-hit:focus-visible) .mobile-pulse-visor,
+  .stage:not(.night) .mobile-pulse-visor.is-pressed,
+  .stage:has(.mobile-id-hit:hover) .mobile-pulse-id,
+  .stage:has(.mobile-id-hit:active) .mobile-pulse-id,
+  .stage:has(.mobile-id-hit:focus-visible) .mobile-pulse-id,
+  .stage .mobile-pulse-id.is-pressed,
+  .stage:has(.mobile-phone-hit:hover) .mobile-pulse-phone,
+  .stage:has(.mobile-phone-hit:active) .mobile-pulse-phone,
+  .stage:has(.mobile-phone-hit:focus-visible) .mobile-pulse-phone,
+  .stage .mobile-pulse-phone.is-pressed,
+  .stage:has(.mobile-projects-hit:hover) .mobile-pulse-projects,
+  .stage:has(.mobile-projects-hit:active) .mobile-pulse-projects,
+  .stage:has(.mobile-projects-hit:focus-visible) .mobile-pulse-projects,
+  .stage .mobile-pulse-projects.is-pressed {
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  .stage.night:has(.mobile-visor-hit:hover) .mobile-pulse-visor-night,
+  .stage.night:has(.mobile-visor-hit:active) .mobile-pulse-visor-night,
+  .stage.night:has(.mobile-visor-hit:focus-visible) .mobile-pulse-visor-night,
+  .stage.night .mobile-pulse-visor-night.is-pressed {
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  .projects-modal {
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .projects-modal.is-expanded {
+    overflow: hidden;
+  }
+
+  .projects-modal:not(.is-expanded)::before {
+    position: fixed;
+    inset: 0;
+  }
+
+  .projects-modal .projects-modal-close {
+    position: fixed;
+  }
+
+  .projects-modal:not(.is-expanded) .projects-stack {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    height: auto;
+    min-height: 100%;
+    transform: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "aca"
+      "ogm"
+      "bd";
+    row-gap: max(2.75rem, calc(100lvh - 5.75rem - (2 * (100vw * 780 * 461 / 685 / 685))));
+    align-content: start;
+    padding: 5.75rem 0 2.75rem;
+  }
+
+  .projects-modal:not(.is-expanded) .project-layer-aca,
+  .projects-modal:not(.is-expanded) .project-hit-aca {
+    grid-area: aca;
+  }
+
+  .projects-modal:not(.is-expanded) .project-layer-ogm,
+  .projects-modal:not(.is-expanded) .project-hit-ogm {
+    grid-area: ogm;
+  }
+
+  .projects-modal:not(.is-expanded) .project-layer-bd,
+  .projects-modal:not(.is-expanded) .project-hit-bd {
+    grid-area: bd;
+  }
+
+  .projects-modal:not(.is-expanded) .project-layer {
+    position: relative;
+    inset: auto;
+    z-index: 1;
+    display: block;
+    width: calc(100% * 780 / 685);
+    height: auto;
+    aspect-ratio: 685 / 461;
+    margin: 0 0 0 calc(50% - (50% * 780 / 685));
+    object-fit: cover;
+    pointer-events: none;
+  }
+
+  .projects-modal:not(.is-expanded) .project-layer-aca {
+    object-position: center 15%;
+  }
+
+  .projects-modal:not(.is-expanded) .project-layer-ogm {
+    object-position: center 58%;
+  }
+
+  .projects-modal:not(.is-expanded) .project-layer-bd {
+    object-position: center 100%;
+  }
+
+  .projects-modal:not(.is-expanded) .project-hit {
+    position: relative;
+    z-index: 2;
+    left: auto;
+    top: auto;
+    width: 100%;
+    height: 100%;
+    justify-self: stretch;
+    align-self: stretch;
+  }
+}
+
 .projects-modal {
   position: fixed;
   inset: 0;

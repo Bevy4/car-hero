@@ -270,6 +270,7 @@ function openProjects() {
   delete projectsModal.dataset.project;
   unloadProjectSheets();
   if (projectExp) projectExp.scrollTop = 0;
+  projectsModal.scrollTop = 0;
   revealModal(projectsModal);
   if (projectsClose) projectsClose.focus();
 }
@@ -1928,6 +1929,27 @@ document.addEventListener("keydown", (event) => {
 
   ["pointerdown", "wheel", "scroll", "keydown"].forEach((type) => {
     document.addEventListener(type, onInteract, true);
+  });
+
+  [
+    [".mobile-visor-hit", ".mobile-pulse-visor", ".mobile-pulse-visor-night"],
+    [".mobile-id-hit", ".mobile-pulse-id"],
+    [".mobile-phone-hit", ".mobile-pulse-phone"],
+    [".mobile-projects-hit", ".mobile-pulse-projects"]
+  ].forEach(([hitSelector, ...pulseSelectors]) => {
+    const hit = document.querySelector(hitSelector);
+    const targets = pulseSelectors.map((selector) => document.querySelector(selector)).filter(Boolean);
+    if (!hit || !targets.length) return;
+    const press = (event) => {
+      if (!portrait.matches || (event.pointerType === "mouse" && event.button !== 0)) return;
+      targets.forEach((el) => el.classList.add("is-pressed"));
+    };
+    const release = () => targets.forEach((el) => el.classList.remove("is-pressed"));
+    hit.addEventListener("pointerdown", press);
+    hit.addEventListener("pointerup", release);
+    hit.addEventListener("pointercancel", release);
+    hit.addEventListener("pointerleave", release);
+    hit.addEventListener("blur", release);
   });
 
   clearPulses();
