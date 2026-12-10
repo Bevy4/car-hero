@@ -1917,6 +1917,12 @@ body {
   pointer-events: none;
 }
 
+.entry-intro.is-bloom,
+.entry-intro.is-hold,
+.entry-intro.is-reveal {
+  background: #ffffff;
+}
+
 .entry-intro.is-bloom .entry-intro-veil {
   animation: entry-bloom 750ms ease-in-out forwards;
 }
@@ -1932,12 +1938,22 @@ body {
 
 .entry-intro.is-reveal {
   pointer-events: none;
+  animation: entry-intro-fade 1150ms cubic-bezier(0, 0, 0.58, 1) forwards;
 }
 
 .entry-intro.is-reveal .entry-intro-veil {
   opacity: 1;
   pointer-events: none;
-  animation: entry-reveal 1150ms cubic-bezier(0, 0, 0.58, 1) forwards;
+  animation: none;
+}
+
+@keyframes entry-intro-fade {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
 }
 
 @keyframes entry-bloom {
@@ -1948,15 +1964,6 @@ body {
   100% {
     opacity: 1;
     filter: blur(0);
-  }
-}
-
-@keyframes entry-reveal {
-  0% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
   }
 }
 

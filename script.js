@@ -1561,11 +1561,9 @@ document.addEventListener("keydown", (event) => {
     intro.style.pointerEvents = "none";
     intro.setAttribute("aria-hidden", "true");
     if (veil) veil.style.pointerEvents = "none";
-    if (veil) {
-      veil.addEventListener("animationend", (event) => {
-        if (event.target === veil && event.animationName === "entry-reveal") removeIntro();
-      });
-    }
+    intro.addEventListener("animationend", (event) => {
+      if (event.target === intro && event.animationName === "entry-intro-fade") removeIntro();
+    });
     window.setTimeout(removeIntro, REVEAL_MS + 180);
   }
 
