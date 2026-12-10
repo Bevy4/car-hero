@@ -2944,6 +2944,10 @@ body:not(.mobile-pulses-live) .mobile-pulse {
     position: fixed;
   }
 
+  .projects-modal.is-expanded .projects-stack {
+    display: none;
+  }
+
   .projects-modal:not(.is-expanded) .projects-stack {
     position: relative;
     left: auto;
@@ -2958,9 +2962,10 @@ body:not(.mobile-pulses-live) .mobile-pulse {
       "aca"
       "ogm"
       "bd";
-    row-gap: max(2.75rem, calc(100lvh - 5.75rem - (2 * (100vw * 780 * 461 / 685 / 685))));
+    row-gap: max(2.75rem, calc(100lvh - 5.75rem - (2 * ((100vw - 3.5rem) * 780 * 461 / 685 / 685))));
     align-content: start;
-    padding: 5.75rem 0 2.75rem;
+    box-sizing: border-box;
+    padding: 5.75rem 1.75rem 2.75rem;
   }
 
   .projects-modal:not(.is-expanded) .project-layer-aca,
