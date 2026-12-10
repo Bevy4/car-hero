@@ -1866,16 +1866,37 @@ body {
   pointer-events: none;
 }
 
-.entry-intro-skip {
+@font-face {
+  font-family: "Manjari";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("fonts/manjari-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+.entry-intro-skip,
+.entry-intro.is-bloom .entry-intro-skip,
+.entry-intro.is-hold .entry-intro-skip,
+.entry-intro.is-reveal .entry-intro-skip {
   position: absolute;
+  top: auto;
+  left: auto;
   right: 28px;
   bottom: 28px;
-  z-index: 2;
-  box-sizing: border-box;
   width: 84px;
   height: 36px;
   margin: 0;
-  padding: 0;
+  transform: none;
+  translate: none;
+  transition: none;
+  animation: none;
+}
+
+.entry-intro-skip {
+  z-index: 2;
+  box-sizing: border-box;
+  padding: 0 16px;
   border: 1px solid rgba(255, 255, 255, 0.88);
   border-radius: 999px;
   background: rgba(18, 14, 12, 0.28);
@@ -1885,20 +1906,28 @@ body {
   color: #fff;
   font-family: "Manjari", sans-serif;
   font-size: 14px;
+  font-weight: 400;
+  font-synthesis: none;
+  font-kerning: none;
   line-height: 1;
   letter-spacing: 0;
   text-align: center;
   text-transform: none;
+  white-space: nowrap;
   cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
 }
 
 .entry-intro-skip span {
-  display: inline-block;
+  display: block;
   margin: 0;
   padding: 0;
   line-height: 1;
   letter-spacing: 0;
-  transform: translateY(0.2em);
+  transform: none;
+  translate: none;
+  transition: none;
 }
 
 .entry-intro-skip:hover {
@@ -2145,9 +2174,21 @@ body {
     transform: translate(-50%, -50%);
   }
 
-  .entry-intro-skip {
-    min-width: 88px;
-    min-height: 44px;
+  .entry-intro-skip,
+  .entry-intro.is-bloom .entry-intro-skip,
+  .entry-intro.is-hold .entry-intro-skip,
+  .entry-intro.is-reveal .entry-intro-skip {
+    top: auto;
+    left: auto;
+    right: 28px;
+    bottom: 28px;
+    width: 88px;
+    height: 44px;
+    padding: 0 16px;
+    transform: none;
+    translate: none;
+    transition: none;
+    animation: none;
   }
 }
 
