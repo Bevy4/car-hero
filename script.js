@@ -36,7 +36,34 @@ function lockPlayback(video) {
   else video.addEventListener("canplay", start, { once: true });
 }
 
-let roadBlocked = false;
+const roadPlayId = new WeakMap();
+const roadPlayPending = new WeakMap();
+
+function activeRoad() {
+  if (!stage) return null;
+  return stage.classList.contains("night") ? nightRoad : dayRoad;
+}
+
+function markRoadPlaying(video) {
+  if (!video || video.paused) return;
+  const mode = video.closest(".road-mode");
+  if (mode) mode.classList.add("is-playing");
+}
+
+function primeRoad(video) {
+  video.autoplay = true;
+  video.loop = true;
+  video.playsInline = true;
+  video.controls = false;
+  video.defaultMuted = true;
+  video.muted = true;
+  video.setAttribute("autoplay", "");
+  video.setAttribute("loop", "");
+  video.setAttribute("muted", "");
+  video.setAttribute("playsinline", "");
+  video.setAttribute("webkit-playsinline", "");
+  video.removeAttribute("controls");
+}
 
 function attachRoadSource(video) {
   if (!video || video.getAttribute("src") || !video.dataset.src) return;
@@ -46,38 +73,68 @@ function attachRoadSource(video) {
 
 function playRoad(video) {
   if (!video) return;
+  if (roadPlayPending.get(video)) return;
+  primeRoad(video);
   attachRoadSource(video);
   video.muted = true;
   video.defaultMuted = true;
-  video.playsInline = true;
-  video.setAttribute("muted", "");
-  video.setAttribute("playsinline", "");
-  video.setAttribute("webkit-playsinline", "");
-  const pending = video.play();
-  if (!pending || typeof pending.catch !== "function") return;
+  const playId = (roadPlayId.get(video) || 0) + 1;
+  roadPlayId.set(video, playId);
+  roadPlayPending.set(video, true);
+  let pending;
+  try {
+    pending = video.play();
+  } catch (error) {
+    if (roadPlayId.get(video) === playId) roadPlayPending.set(video, false);
+    return;
+  }
+  if (!pending || typeof pending.then !== "function") {
+    roadPlayPending.set(video, false);
+    markRoadPlaying(video);
+    return;
+  }
   pending.then(() => {
-    roadBlocked = false;
-  }).catch((error) => {
-    if (error && (error.name === "NotAllowedError" || error.name === "AbortError")) roadBlocked = true;
+    if (roadPlayId.get(video) !== playId) return;
+    roadPlayPending.set(video, false);
+    markRoadPlaying(video);
+  }).catch(() => {
+    if (roadPlayId.get(video) !== playId) return;
+    roadPlayPending.set(video, false);
+  });
+}
+
+function bindRoad(video) {
+  if (!video) return;
+  primeRoad(video);
+  video.addEventListener("playing", () => markRoadPlaying(video));
+  video.addEventListener("timeupdate", () => markRoadPlaying(video));
+  markRoadPlaying(video);
+  video.addEventListener("canplay", () => {
+    if (video !== activeRoad() || !video.paused) return;
+    playRoad(video);
   });
 }
 
 function syncMobileRoads() {
   if (!mobilePortrait || !stage) return;
-  const night = stage.classList.contains("night");
-  const active = night ? nightRoad : dayRoad;
-  const idle = night ? dayRoad : nightRoad;
+  const active = activeRoad();
+  const idle = active === nightRoad ? dayRoad : nightRoad;
   if (idle && idle !== active) {
     try { idle.pause(); } catch (error) {}
+    const mode = idle.closest(".road-mode");
+    if (mode && idle.paused) mode.classList.remove("is-playing");
   }
   playRoad(active);
 }
 
 if (mobilePortrait) {
+  [dayRoad, nightRoad].forEach(bindRoad);
   syncMobileRoads();
   const resumeRoad = () => {
-    if (!roadBlocked) return;
-    syncMobileRoads();
+    const active = activeRoad();
+    if (!active || !active.paused) return;
+    active.muted = true;
+    playRoad(active);
   };
   window.addEventListener("pointerdown", resumeRoad, { passive: true });
   window.addEventListener("touchstart", resumeRoad, { passive: true });

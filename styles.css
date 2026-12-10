@@ -99,6 +99,22 @@ body {
   background: transparent;
 }
 
+.road-poster-cover {
+  display: none;
+}
+
+.road-video::-webkit-media-controls,
+.road-video::-webkit-media-controls-panel,
+.road-video::-webkit-media-controls-play-button,
+.road-video::-webkit-media-controls-start-playback-button,
+.road-video::-webkit-media-controls-overlay-play-button,
+.road-video::-webkit-media-controls-enclosure {
+  display: none !important;
+  -webkit-appearance: none;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
 .mirror-canvas {
   transform: scaleX(-1);
 }
@@ -2398,6 +2414,37 @@ body {
     transform: none;
     background: transparent;
     background-color: transparent;
+  }
+
+  .road-poster-cover {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+
+  .day-road .road-poster-cover {
+    background-color: rgb(180, 148, 116);
+    background-image: url("assets/mobile/road-poster-day.jpg");
+  }
+
+  .night-road .road-poster-cover {
+    background-color: rgb(32, 47, 64);
+    background-image: url("assets/mobile/road-poster-night.jpg");
+  }
+
+  .road-mode.is-playing .road-poster-cover {
+    display: none;
+  }
+
+  .road-mode:has(video.road-video:playing) .road-poster-cover {
+    display: none;
   }
 
   .day-road {
