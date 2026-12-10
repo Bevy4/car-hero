@@ -7,6 +7,7 @@ const mobilePortrait = window.matchMedia("(max-width: 700px) and (orientation: p
 if (!mobilePortrait) {
   document.querySelectorAll("img[data-src], video[data-src]").forEach((el) => {
     if (el.classList.contains("project-exp-sheet")) return;
+    if (el.classList.contains("entry-intro-video")) return;
     if (!el.getAttribute("src") && el.dataset.src) el.src = el.dataset.src;
   });
 }
@@ -275,9 +276,21 @@ function openProjects() {
   if (projectsClose) projectsClose.focus();
 }
 
+function openProject(id) {
+  if (!projectsModal || !id) return;
+  closeMobileContact();
+  projectsModal.dataset.project = id;
+  showProjectSheet(id);
+  if (projectExp) projectExp.scrollTop = 0;
+  projectsModal.scrollTop = 0;
+  projectsModal.classList.add("is-expanded");
+  revealModal(projectsModal);
+}
+
 function closeProjectSheet() {
   if (!projectsModal) return;
   projectsModal.classList.remove("is-expanded");
+  delete projectsModal.dataset.project;
   unloadProjectSheets();
 }
 
@@ -304,11 +317,15 @@ if (mobileProjectsHit) {
 
 if (projectsModal) {
   projectsModal.querySelectorAll(".project-hit").forEach((hit) => {
-    hit.addEventListener("click", () => {
-      projectsModal.dataset.project = hit.dataset.project;
-      showProjectSheet(hit.dataset.project);
-      projectsModal.classList.add("is-expanded");
-      if (projectExp) projectExp.scrollTop = 0;
+    const openThis = (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      openProject(hit.dataset.project);
+    };
+    hit.addEventListener("click", openThis);
+    hit.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      openThis(event);
     });
   });
 }
@@ -1593,16 +1610,96 @@ document.addEventListener("keydown", (event) => {
 
   if (video) {
     video.muted = true;
+    video.defaultMuted = true;
     video.playsInline = true;
+    video.autoplay = false;
+    video.preload = "auto";
+    video.removeAttribute("autoplay");
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "");
+    video.setAttribute("preload", "auto");
+    let playStarted = false;
+
+    function enoughBuffered() {
+      if (video.readyState >= 4) return true;
+      if (video.readyState < 3) return false;
+      try {
+        const end = video.buffered.length ? video.buffered.end(video.buffered.length - 1) : 0;
+        return end >= 0.75;
+      } catch (error) {
+        return false;
+      }
+    }
+
+    function markReady() {
+      if (video.isConnected) video.classList.add("is-ready");
+    }
+
+    function startClean() {
+      if (playStarted || removed || phase !== "play" || !video.isConnected) return;
+      if (!enoughBuffered()) return;
+      playStarted = true;
+      const playOnce = () => {
+        if (!video.isConnected || phase !== "play") return;
+        const pending = video.play();
+        if (pending && typeof pending.then === "function") {
+          pending.then(() => {
+            markReady();
+            window.requestAnimationFrame(watchTail);
+          }).catch(() => {
+            playStarted = false;
+            const retry = () => {
+              window.removeEventListener("pointerdown", retry);
+              startClean();
+            };
+            window.addEventListener("pointerdown", retry, { once: true });
+          });
+        } else {
+          markReady();
+          window.requestAnimationFrame(watchTail);
+        }
+      };
+      if (video.currentTime > 0.04) {
+        const onSeeked = () => playOnce();
+        video.addEventListener("seeked", onSeeked, { once: true });
+        try {
+          video.currentTime = 0;
+        } catch (error) {
+          video.removeEventListener("seeked", onSeeked);
+          playOnce();
+        }
+      } else {
+        playOnce();
+      }
+    }
+
+    video.addEventListener("playing", markReady);
+    video.addEventListener("canplaythrough", startClean);
+    video.addEventListener("progress", startClean);
     video.addEventListener("ended", () => {
       if (phase === "play") startBloom();
     });
     video.addEventListener("error", () => {
       if (phase === "play") startBloom();
     });
-    const pending = video.play();
-    if (pending && typeof pending.catch === "function") pending.catch(() => {});
-    window.requestAnimationFrame(watchTail);
+    if (!video.getAttribute("src") && video.dataset.src) video.src = video.dataset.src;
+    startClean();
+    window.setTimeout(() => {
+      if (playStarted || phase !== "play" || !video.isConnected || video.readyState < 3) return;
+      startClean();
+      if (playStarted) return;
+      playStarted = true;
+      const pending = video.play();
+      if (pending && typeof pending.then === "function") {
+        pending.then(() => {
+          markReady();
+          window.requestAnimationFrame(watchTail);
+        }).catch(() => {
+          playStarted = false;
+        });
+      }
+    }, 1800);
   }
 })();
 

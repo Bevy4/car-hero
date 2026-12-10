@@ -2310,11 +2310,6 @@
       event.preventDefault();
       event.stopPropagation();
       selectProject(item);
-    });
-    item.addEventListener("dblclick", (event) => {
-      event.preventDefault();
-      event.stopPropagation();
-      selectProject(item);
       openCaseStudy(file, label);
     });
   });

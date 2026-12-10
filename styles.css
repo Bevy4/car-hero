@@ -1836,7 +1836,7 @@ body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: transparent;
+  background: #140f0c;
 }
 
 .entry-intro-video {
@@ -1848,7 +1848,12 @@ body {
   object-position: center center;
   display: block;
   pointer-events: none;
-  background: #000;
+  background: transparent;
+  opacity: 0;
+}
+
+.entry-intro-video.is-ready {
+  opacity: 1;
 }
 
 .entry-intro-veil {
@@ -2926,13 +2931,13 @@ body:not(.mobile-pulses-live) .mobile-pulse {
   }
 
   .projects-modal {
-    overflow-x: hidden;
-    overflow-y: auto;
+    overflow: hidden;
     scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
   }
 
-  .projects-modal::-webkit-scrollbar {
+  .projects-modal::-webkit-scrollbar,
+  .projects-modal .projects-stack::-webkit-scrollbar,
+  .projects-modal .project-exp::-webkit-scrollbar {
     width: 0;
     height: 0;
     display: none;
@@ -2964,14 +2969,9 @@ body:not(.mobile-pulses-live) .mobile-pulse {
     inset: 0;
     width: 100%;
     max-width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
+    overflow-y: auto;
     scrollbar-width: none;
-  }
-
-  .projects-modal.is-expanded .project-exp::-webkit-scrollbar {
-    width: 0;
-    height: 0;
-    display: none;
   }
 
   .projects-modal:not(.is-expanded) .projects-stack {
@@ -2981,6 +2981,7 @@ body:not(.mobile-pulses-live) .mobile-pulse {
     width: 100%;
     height: auto;
     min-height: 100%;
+    max-height: 100%;
     transform: none;
     display: grid;
     grid-template-columns: 1fr;
@@ -2988,10 +2989,14 @@ body:not(.mobile-pulses-live) .mobile-pulse {
       "aca"
       "ogm"
       "bd";
-    row-gap: 1.75rem;
+    row-gap: 1.35rem;
     align-content: start;
     box-sizing: border-box;
     padding: 5.75rem 1.75rem 2.75rem;
+    overflow-x: clip;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
   }
 
   .projects-modal:not(.is-expanded) .project-layer-aca,
@@ -3035,14 +3040,14 @@ body:not(.mobile-pulses-live) .mobile-pulse {
   }
 
   .projects-modal:not(.is-expanded) .project-hit {
-    position: relative;
-    z-index: 2;
-    left: auto;
-    top: auto;
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    left: 0;
+    top: 0;
     width: 100%;
     height: 100%;
-    justify-self: stretch;
-    align-self: stretch;
+    min-height: 100%;
   }
 }
 
@@ -3239,12 +3244,20 @@ body:not(.mobile-pulses-live) .mobile-pulse {
   position: absolute;
   inset: 0;
   z-index: 4;
-  overflow: auto;
+  overflow-x: clip;
+  overflow-y: auto;
+  scrollbar-width: none;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
   transform: translateY(28px);
   transition: opacity 0.4s ease, transform 0.45s ease, visibility 0s linear 0.45s;
+}
+
+.project-exp::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
 }
 
 .projects-modal.is-expanded .project-exp {
@@ -3257,9 +3270,10 @@ body:not(.mobile-pulses-live) .mobile-pulse {
 
 .project-exp-sheet {
   display: none;
-  width: calc(100% - 20px);
+  width: 100%;
+  max-width: 100%;
   height: auto;
-  margin: 64px auto 24px;
+  margin: 64px 0 24px;
 }
 
 .projects-modal[data-project="aca"] .project-exp-aca,
