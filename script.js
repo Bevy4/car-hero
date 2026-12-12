@@ -1658,71 +1658,62 @@ document.addEventListener("keydown", (event) => {
     video.muted = true;
     video.defaultMuted = true;
     video.playsInline = true;
-    video.autoplay = false;
+    video.autoplay = true;
     video.preload = "auto";
-    video.removeAttribute("autoplay");
+    video.setAttribute("autoplay", "");
     video.setAttribute("muted", "");
     video.setAttribute("playsinline", "");
     video.setAttribute("webkit-playsinline", "");
     video.setAttribute("preload", "auto");
     let playStarted = false;
-
-    function enoughBuffered() {
-      if (video.readyState >= 4) return true;
-      if (video.readyState < 3) return false;
-      try {
-        const end = video.buffered.length ? video.buffered.end(video.buffered.length - 1) : 0;
-        return end >= 0.75;
-      } catch (error) {
-        return false;
-      }
-    }
+    let watchingTail = false;
 
     function markReady() {
       if (video.isConnected) video.classList.add("is-ready");
     }
 
-    function startClean() {
-      if (playStarted || removed || phase !== "play" || !video.isConnected) return;
-      if (!enoughBuffered()) return;
+    function beginWatch() {
+      if (watchingTail) return;
+      watchingTail = true;
+      window.requestAnimationFrame(watchTail);
+    }
+
+    function startPlay() {
+      if (removed || phase !== "play" || !video.isConnected) return;
+      video.muted = true;
+      video.playsInline = true;
+      if (!video.paused && !video.ended) {
+        playStarted = true;
+        markReady();
+        beginWatch();
+        return;
+      }
       playStarted = true;
-      const playOnce = () => {
-        if (!video.isConnected || phase !== "play") return;
-        const pending = video.play();
-        if (pending && typeof pending.then === "function") {
-          pending.then(() => {
-            markReady();
-            window.requestAnimationFrame(watchTail);
-          }).catch(() => {
-            playStarted = false;
-            const retry = () => {
-              window.removeEventListener("pointerdown", retry);
-              startClean();
-            };
-            window.addEventListener("pointerdown", retry, { once: true });
-          });
-        } else {
+      const pending = video.play();
+      if (pending && typeof pending.then === "function") {
+        pending.then(() => {
           markReady();
-          window.requestAnimationFrame(watchTail);
-        }
-      };
-      if (video.currentTime > 0.04) {
-        const onSeeked = () => playOnce();
-        video.addEventListener("seeked", onSeeked, { once: true });
-        try {
-          video.currentTime = 0;
-        } catch (error) {
-          video.removeEventListener("seeked", onSeeked);
-          playOnce();
-        }
+          beginWatch();
+        }).catch(() => {
+          playStarted = false;
+          const retry = () => {
+            window.removeEventListener("pointerdown", retry);
+            startPlay();
+          };
+          window.addEventListener("pointerdown", retry, { once: true });
+        });
       } else {
-        playOnce();
+        markReady();
+        beginWatch();
       }
     }
 
-    video.addEventListener("playing", markReady);
-    video.addEventListener("canplaythrough", startClean);
-    video.addEventListener("progress", startClean);
+    video.addEventListener("playing", () => {
+      playStarted = true;
+      markReady();
+      beginWatch();
+    });
+    video.addEventListener("canplay", startPlay);
     video.addEventListener("ended", () => {
       if (phase === "play") startBloom();
     });
@@ -1730,22 +1721,7 @@ document.addEventListener("keydown", (event) => {
       if (phase === "play") startBloom();
     });
     if (!video.getAttribute("src") && video.dataset.src) video.src = video.dataset.src;
-    startClean();
-    window.setTimeout(() => {
-      if (playStarted || phase !== "play" || !video.isConnected || video.readyState < 3) return;
-      startClean();
-      if (playStarted) return;
-      playStarted = true;
-      const pending = video.play();
-      if (pending && typeof pending.then === "function") {
-        pending.then(() => {
-          markReady();
-          window.requestAnimationFrame(watchTail);
-        }).catch(() => {
-          playStarted = false;
-        });
-      }
-    }, 1800);
+    startPlay();
   }
 })();
 
