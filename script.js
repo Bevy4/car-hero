@@ -1624,8 +1624,12 @@ document.addEventListener("keydown", (event) => {
     window.setTimeout(startReveal, HOLD_MS);
   }
 
-  function startBloom() {
+  function startBloom(force) {
     if (phase !== "play") return;
+    if (!force && video && video.isConnected && !video.ended) {
+      const duration = video.duration;
+      if (Number.isFinite(duration) && duration > 0 && video.currentTime < duration - TAIL_S) return;
+    }
     phase = "bloom";
     intro.classList.add("is-bloom");
     if (skip) {
@@ -1652,7 +1656,7 @@ document.addEventListener("keydown", (event) => {
     window.requestAnimationFrame(watchTail);
   }
 
-  if (skip) skip.addEventListener("click", startBloom);
+  if (skip) skip.addEventListener("click", () => startBloom(true));
 
   if (video) {
     video.muted = true;
@@ -1669,7 +1673,7 @@ document.addEventListener("keydown", (event) => {
     let watchingTail = false;
 
     function markReady() {
-      if (video.isConnected) video.classList.add("is-ready");
+      if (video.isConnected && video.readyState >= 2) video.classList.add("is-ready");
     }
 
     function beginWatch() {
@@ -1682,9 +1686,10 @@ document.addEventListener("keydown", (event) => {
       if (removed || phase !== "play" || !video.isConnected) return;
       video.muted = true;
       video.playsInline = true;
+      markReady();
+      if (video.readyState < 2) return;
       if (!video.paused && !video.ended) {
         playStarted = true;
-        markReady();
         beginWatch();
         return;
       }
@@ -1708,6 +1713,10 @@ document.addEventListener("keydown", (event) => {
       }
     }
 
+    video.addEventListener("loadeddata", () => {
+      markReady();
+      startPlay();
+    });
     video.addEventListener("playing", () => {
       playStarted = true;
       markReady();
@@ -1718,7 +1727,7 @@ document.addEventListener("keydown", (event) => {
       if (phase === "play") startBloom();
     });
     video.addEventListener("error", () => {
-      if (phase === "play") startBloom();
+      if (phase === "play") startBloom(true);
     });
     if (!video.getAttribute("src") && video.dataset.src) video.src = video.dataset.src;
     video.muted = true;
