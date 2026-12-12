@@ -1721,6 +1721,8 @@ document.addEventListener("keydown", (event) => {
       if (phase === "play") startBloom();
     });
     if (!video.getAttribute("src") && video.dataset.src) video.src = video.dataset.src;
+    video.muted = true;
+    video.playsInline = true;
     startPlay();
   }
 })();

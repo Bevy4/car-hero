@@ -349,12 +349,27 @@
   </div>
 
   <div class="entry-intro" id="entry-intro">
-    <video class="entry-intro-video" data-src="wide/Final_Intro_4.mp4?v=2" autoplay muted playsinline webkit-playsinline preload="auto" disablepictureinpicture></video>
+    <video class="entry-intro-video" data-src="wide/Final_Intro_4.mp4?v=3" autoplay muted playsinline webkit-playsinline preload="auto" disablepictureinpicture></video>
     <div class="entry-intro-veil" aria-hidden="true"></div>
     <button class="entry-intro-skip" type="button" aria-label="Skip intro"><span>SKIP</span></button>
   </div>
+  <script>
+    (function () {
+      if (window.matchMedia("(max-width: 700px), (orientation: landscape) and (max-height: 520px)").matches) return;
+      var video = document.querySelector(".entry-intro-video");
+      if (!video) return;
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+      video.autoplay = true;
+      video.preload = "auto";
+      if (!video.getAttribute("src") && video.dataset.src) video.src = video.dataset.src;
+      var pending = video.play();
+      if (pending && typeof pending.catch === "function") pending.catch(function () {});
+    })();
+  </script>
 
-  <script src="script.js?v=97"></script>
+  <script src="script.js?v=98"></script>
   <script src="components/laptop/laptop.js?v=105"></script>
 </body>
 </html>
