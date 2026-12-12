@@ -2,15 +2,31 @@ const stage = document.getElementById("stage");
 const RATE = 0.75;
 const dayRoad = document.getElementById("day-road");
 const nightRoad = document.getElementById("night-road");
-const mobilePortrait = window.matchMedia("(max-width: 700px) and (orientation: portrait)").matches;
+const portraitLayout = window.matchMedia("(max-width: 700px) and (orientation: portrait)");
+const mobilePortrait = portraitLayout.matches;
 
-if (!mobilePortrait) {
+function hydrateDesktopMedia() {
+  if (portraitLayout.matches) return;
   document.querySelectorAll("img[data-src], video[data-src]").forEach((el) => {
     if (el.classList.contains("project-exp-sheet")) return;
     if (el.classList.contains("entry-intro-video")) return;
     if (!el.getAttribute("src") && el.dataset.src) el.src = el.dataset.src;
   });
 }
+
+hydrateDesktopMedia();
+
+function reloadOnLayoutSwitch() {
+  if (portraitLayout.matches !== mobilePortrait) location.reload();
+}
+
+if (typeof portraitLayout.addEventListener === "function") {
+  portraitLayout.addEventListener("change", reloadOnLayoutSwitch);
+} else {
+  portraitLayout.addListener(reloadOnLayoutSwitch);
+}
+window.addEventListener("resize", reloadOnLayoutSwitch);
+window.addEventListener("orientationchange", reloadOnLayoutSwitch);
 
 let playChain = Promise.resolve();
 
