@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Beverly Li's Portfolio</title>
   <link rel="preload" href="fonts/manjari-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=148">
+  <link rel="stylesheet" href="styles.css?v=149">
   <link rel="stylesheet" href="components/laptop/laptop.css?v=97">
 </head>
 <body>
@@ -13,10 +13,10 @@
     <h1 class="sr-only">Vintage car interior</h1>
     <div class="stage" id="stage">
       <div class="road-mode day-road">
-        <video class="road-video" id="day-road" src="assets/bg-day-road.mp4?v=2" poster="assets/mobile/road-poster-day.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto"></video>
+        <video class="road-video" id="day-road" src="assets/bg-day-road.mp4?v=2" autoplay muted loop playsinline webkit-playsinline preload="auto"></video>
       </div>
       <div class="road-mode night-road">
-        <video class="road-video" id="night-road" data-src="assets/bg-night-road.mp4" poster="assets/mobile/road-poster-night.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto"></video>
+        <video class="road-video" id="night-road" data-src="assets/bg-night-road.mp4" autoplay muted loop playsinline webkit-playsinline preload="auto"></video>
       </div>
       <img class="mobile-only mobile-base" src="assets/mobile/mobile-layout.png" alt="" draggable="false">
       <img class="mobile-only mobile-eyes" src="assets/mobile/mobile-prop-night-eyes.png" alt="" draggable="false">
@@ -48,13 +48,12 @@
         <button class="mobile-phone-hit" type="button" aria-label="Open phone"></button>
         <button class="mobile-projects-hit" type="button" aria-label="Open projects"></button>
       </div>
-      <img class="mobile-only mobile-menu-closed" src="assets/mobile/closed-menu.png" alt="" draggable="false">
-      <img class="mobile-only mobile-menu-open" src="assets/mobile/open-menu.png" alt="" draggable="false">
-      <div class="mobile-only mobile-cover mobile-menu-anchor">
-        <button class="mobile-menu-hit" type="button" aria-expanded="false" aria-label="Open menu"></button>
-        <button class="mobile-menu-profile" type="button" tabindex="-1" aria-label="Profile">Profile</button>
-        <button class="mobile-menu-projects" type="button" tabindex="-1" aria-label="Projects">Projects</button>
-        <button class="mobile-menu-contact" type="button" tabindex="-1" aria-label="Contact">Contact</button>
+      <img class="mobile-only mobile-tabs" src="assets/mobile/tabs.png" alt="" draggable="false">
+      <img class="mobile-only mobile-tabs-contact-on" src="assets/mobile/tabs.png" alt="" draggable="false" aria-hidden="true">
+      <div class="mobile-only mobile-cover mobile-tabs-anchor">
+        <button class="mobile-menu-profile" type="button" aria-label="Profile">Profile</button>
+        <button class="mobile-menu-projects" type="button" aria-label="Projects">Projects</button>
+        <button class="mobile-menu-contact" type="button" aria-pressed="false" aria-label="Contact">Contact</button>
       </div>
       <div class="mobile-only mobile-contact" aria-hidden="true" aria-label="Contact">
         <button class="mobile-contact-backdrop" type="button" aria-label="Close contact"></button>
@@ -355,7 +354,7 @@
     <button class="entry-intro-skip" type="button" aria-label="Skip intro"><span>SKIP</span></button>
   </div>
 
-  <script src="script.js?v=94"></script>
+  <script src="script.js?v=95"></script>
   <script src="components/laptop/laptop.js?v=105"></script>
 </body>
 </html>

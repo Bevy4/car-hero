@@ -57,6 +57,7 @@ function primeRoad(video) {
   video.setAttribute("playsinline", "");
   video.setAttribute("webkit-playsinline", "");
   video.removeAttribute("controls");
+  video.removeAttribute("poster");
 }
 
 function attachRoadSource(video) {
@@ -107,8 +108,11 @@ function bindRoad(video) {
   if (!video) return;
   primeRoad(video);
   const tryPlay = () => playRoad(video);
-  video.addEventListener("loadedmetadata", tryPlay, { once: true });
-  video.addEventListener("canplay", tryPlay, { once: true });
+  video.addEventListener("loadedmetadata", tryPlay);
+  video.addEventListener("canplay", tryPlay);
+  video.addEventListener("pause", () => {
+    if (video === activeRoad()) playRoad(video);
+  });
   if (video.readyState >= 1) tryPlay();
 }
 
@@ -125,6 +129,13 @@ function syncMobileRoads() {
 if (mobilePortrait) {
   [dayRoad, nightRoad].forEach(bindRoad);
   syncMobileRoads();
+  const resumeRoad = () => {
+    if (document.hidden) return;
+    syncMobileRoads();
+  };
+  document.addEventListener("visibilitychange", resumeRoad);
+  window.addEventListener("pageshow", resumeRoad);
+  window.addEventListener("focus", resumeRoad);
 } else {
   [dayRoad, nightRoad].forEach(lockPlayback);
 }
@@ -214,7 +225,7 @@ function clearClickFocus(hit) {
 
 document.querySelectorAll(".hit").forEach(clearClickFocus);
 
-document.querySelectorAll(".mobile-visor-hit, .mobile-id-hit, .mobile-phone-hit, .mobile-projects-hit, .mobile-menu-hit, .mobile-menu-projects, .project-hit, .projects-modal-close, .sticker-peel-mobile .hit-sticker").forEach((button) => {
+document.querySelectorAll(".mobile-visor-hit, .mobile-id-hit, .mobile-phone-hit, .mobile-projects-hit, .mobile-menu-profile, .mobile-menu-projects, .mobile-menu-contact, .project-hit, .projects-modal-close, .sticker-peel-mobile .hit-sticker").forEach((button) => {
   const releasePress = () => button.blur();
   button.addEventListener("pointerup", releasePress);
   button.addEventListener("pointercancel", releasePress);
@@ -231,32 +242,6 @@ if (mobileVisorHit && stage) {
   });
 }
 
-const mobileMenuHit = document.querySelector(".mobile-menu-hit");
-const mobileMenuOpen = document.querySelector(".mobile-menu-open");
-
-function setMobileMenu(open) {
-  if (!stage || !mobileMenuHit) return;
-  stage.classList.toggle("menu-open", open);
-  mobileMenuHit.setAttribute("aria-expanded", String(open));
-  mobileMenuHit.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-  document.querySelectorAll(".mobile-menu-profile, .mobile-menu-projects, .mobile-menu-contact").forEach((button) => {
-    button.tabIndex = open ? 0 : -1;
-  });
-  if (!open) closeMobileContact();
-}
-
-if (mobileMenuHit && stage) {
-  mobileMenuHit.addEventListener("click", () => {
-    setMobileMenu(!stage.classList.contains("menu-open"));
-  });
-}
-
-if (mobileMenuOpen && stage) {
-  mobileMenuOpen.addEventListener("click", () => {
-    setMobileMenu(false);
-  });
-}
-
 const mobileMenuProfile = document.querySelector(".mobile-menu-profile");
 const mobileMenuProjects = document.querySelector(".mobile-menu-projects");
 const mobileProjectsHit = document.querySelector(".mobile-projects-hit");
@@ -264,21 +249,35 @@ const mobileMenuContact = document.querySelector(".mobile-menu-contact");
 const mobileContact = document.querySelector(".mobile-contact");
 const mobileContactBackdrop = mobileContact ? mobileContact.querySelector(".mobile-contact-backdrop") : null;
 
+function setMobileContactActive(on) {
+  if (stage) stage.classList.toggle("mobile-contact-open", on);
+  if (mobileMenuContact) mobileMenuContact.setAttribute("aria-pressed", String(on));
+}
+
 function openMobileContact() {
   if (!mobileContact || mobileContact.classList.contains("is-open")) return;
   mobileContact.classList.add("is-open");
   mobileContact.setAttribute("aria-hidden", "false");
+  setMobileContactActive(true);
 }
 
 function closeMobileContact() {
   if (!mobileContact || !mobileContact.classList.contains("is-open")) return;
   mobileContact.classList.remove("is-open");
   mobileContact.setAttribute("aria-hidden", "true");
+  setMobileContactActive(false);
+}
+
+function toggleMobileContact() {
+  if (!mobileContact) return;
+  if (mobileContact.classList.contains("is-open")) closeMobileContact();
+  else openMobileContact();
 }
 
 if (mobileMenuProfile) {
   mobileMenuProfile.addEventListener("click", (event) => {
     event.stopPropagation();
+    closeMobileContact();
     openIdModal();
   });
 }
@@ -286,7 +285,7 @@ if (mobileMenuProfile) {
 if (mobileMenuContact) {
   mobileMenuContact.addEventListener("click", (event) => {
     event.stopPropagation();
-    openMobileContact();
+    toggleMobileContact();
   });
 }
 
@@ -351,6 +350,7 @@ function closeProjects() {
 if (mobileMenuProjects) {
   mobileMenuProjects.addEventListener("click", (event) => {
     event.stopPropagation();
+    closeMobileContact();
     openProjects();
   });
 }
@@ -1064,6 +1064,10 @@ document.addEventListener("keydown", (event) => {
     }
   }
   if (event.key !== "Escape") return;
+  if (mobileContact && mobileContact.classList.contains("is-open")) {
+    closeMobileContact();
+    return;
+  }
   if (contactPop && contactPop.classList.contains("is-open")) {
     closeContactPop();
     return;
@@ -1916,7 +1920,6 @@ document.addEventListener("keydown", (event) => {
   let interacted = false;
 
   function sceneBusy() {
-    if (stage.classList.contains("menu-open")) return true;
     const contact = document.querySelector(".mobile-contact");
     if (contact && contact.classList.contains("is-open")) return true;
     return [...document.querySelectorAll(BLOCKS)].some((el) => el.classList.contains("is-open"));

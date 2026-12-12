@@ -2260,8 +2260,8 @@ body {
   .phone-app img,
   .phone-photo img,
   .mobile-meter,
-  .mobile-menu-closed,
-  .mobile-menu-open,
+  .mobile-tabs,
+  .mobile-tabs-contact-on,
   .mobile-pulse,
   .projects-modal,
   .projects-modal::before,
@@ -2365,7 +2365,9 @@ body {
   .mobile-id-hit,
   .mobile-phone-hit,
   .mobile-projects-hit,
+  .mobile-menu-profile,
   .mobile-menu-projects,
+  .mobile-menu-contact,
   .sticker-peel-mobile .hit-sticker {
     -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
   }
@@ -2702,62 +2704,29 @@ body {
     opacity: 1;
   }
 
-  .mobile-only.mobile-menu-closed,
-  .mobile-only.mobile-menu-open {
+  .mobile-only.mobile-tabs,
+  .mobile-only.mobile-tabs-contact-on {
     z-index: 8;
     pointer-events: none;
-    transition: opacity 0.45s ease;
+    object-fit: cover;
+    object-position: center center;
   }
 
-  .mobile-menu-open {
+  .mobile-only.mobile-tabs-contact-on {
     opacity: 0;
+    filter: invert(1);
+    clip-path: inset(8.18% 11.28% 89.45% 70.51%);
+    -webkit-clip-path: inset(8.18% 11.28% 89.45% 70.51%);
   }
 
-  .stage.menu-open .mobile-menu-closed {
-    opacity: 0;
-  }
-
-  .stage.menu-open .mobile-menu-open {
+  .stage.mobile-contact-open .mobile-tabs-contact-on {
     opacity: 1;
-    pointer-events: auto;
   }
 
-  .mobile-only.mobile-menu-closed,
-  .mobile-only.mobile-menu-open,
-  .mobile-menu-anchor {
-    transform: translateY(env(safe-area-inset-top, 0px));
+  .mobile-tabs-anchor {
+    z-index: 14;
   }
 
-  .mobile-menu-anchor {
-    z-index: 10;
-  }
-
-  .mobile-menu-hit {
-    position: absolute;
-    left: 84%;
-    top: 7.8%;
-    width: 14%;
-    height: 5%;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    background-color: transparent;
-    box-shadow: none;
-    appearance: none;
-    -webkit-appearance: none;
-    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
-    outline: none;
-    cursor: pointer;
-    pointer-events: auto;
-    transition: none;
-  }
-
-  .mobile-menu-hit:hover,
-  .mobile-menu-hit:focus,
-  .mobile-menu-hit:focus-visible,
-  .mobile-menu-hit:focus:active,
-  .mobile-menu-hit:active,
   .mobile-menu-profile:hover,
   .mobile-menu-profile:focus,
   .mobile-menu-profile:focus-visible,
@@ -2802,34 +2771,28 @@ body {
     -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
     outline: none;
     cursor: pointer;
-    pointer-events: none;
-  }
-
-  .stage.menu-open .mobile-menu-profile,
-  .stage.menu-open .mobile-menu-projects,
-  .stage.menu-open .mobile-menu-contact {
     pointer-events: auto;
   }
 
   .mobile-menu-profile {
-    left: 35.8974%;
-    top: 17.7725%;
-    width: 28.2051%;
-    height: 4.1469%;
+    left: 9.4872%;
+    top: 6.6351%;
+    width: 16.6667%;
+    height: 5.2133%;
   }
 
   .mobile-menu-projects {
-    left: 33.3333%;
-    top: 27.2512%;
-    width: 33.3333%;
-    height: 4.1469%;
+    left: 36.9231%;
+    top: 6.6351%;
+    width: 21.0256%;
+    height: 5.2133%;
   }
 
   .mobile-menu-contact {
-    left: 33.3333%;
-    top: 36.7299%;
-    width: 33.3333%;
-    height: 4.1469%;
+    left: 68.9744%;
+    top: 6.6351%;
+    width: 21.0256%;
+    height: 5.2133%;
   }
 
   .mobile-only.mobile-contact {
@@ -2880,10 +2843,10 @@ body {
   }
 
   .mobile-contact-card {
-    left: 7.1795%;
-    top: 45.7346%;
-    width: 87.1795%;
-    height: 33.4716%;
+    left: 9.2308%;
+    top: 11.8483%;
+    width: 81.1538%;
+    height: 31.1611%;
     pointer-events: auto;
   }
 
@@ -2900,23 +2863,23 @@ body {
 
   .mobile-contact-email {
     left: 26.9231%;
-    top: 58.0569%;
-    width: 60.2564%;
-    height: 2.9621%;
+    top: 23.5782%;
+    width: 56.4103%;
+    height: 2.8436%;
   }
 
   .mobile-contact-linkedin {
     left: 12.8205%;
-    top: 66.5877%;
-    width: 20.5128%;
-    height: 2.8436%;
+    top: 31.6351%;
+    width: 21.7949%;
+    height: 2.6066%;
   }
 
   .mobile-contact-instagram {
     left: 12.8205%;
-    top: 72.5118%;
+    top: 36.8483%;
     width: 25.641%;
-    height: 2.7251%;
+    height: 2.8436%;
   }
 
   .mobile-only.mobile-pulse {
