@@ -2414,6 +2414,18 @@ body {
     background-color: transparent;
   }
 
+  .road-video::-webkit-media-controls,
+  .road-video::-webkit-media-controls-panel,
+  .road-video::-webkit-media-controls-play-button,
+  .road-video::-webkit-media-controls-start-playback-button,
+  .road-video::-webkit-media-controls-overlay-play-button,
+  .road-video::-webkit-media-controls-enclosure {
+    display: none !important;
+    -webkit-appearance: none;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
   .day-road {
     transition: opacity 0.6s ease;
   }

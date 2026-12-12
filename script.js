@@ -69,20 +69,25 @@ function attachRoadSource(video) {
 function armRoadGesture() {
   if (roadGestureArmed) return;
   roadGestureArmed = true;
-  window.addEventListener("pointerdown", () => {
-    const active = activeRoad();
-    if (!active) return;
-    active.muted = true;
-    playRoad(active);
-  }, { once: true, passive: true });
+  const resume = () => {
+    [dayRoad, nightRoad].forEach((video) => {
+      if (!video) return;
+      video.muted = true;
+      video.playsInline = true;
+      playRoad(video);
+    });
+  };
+  window.addEventListener("pointerdown", resume, { once: true, passive: true });
+  window.addEventListener("touchstart", resume, { once: true, passive: true });
 }
 
 function playRoad(video) {
-  if (!video || video !== activeRoad() || roadPlayPending.has(video)) return;
+  if (!video || roadPlayPending.has(video)) return;
   primeRoad(video);
   attachRoadSource(video);
   video.muted = true;
-  if (video.readyState < 1 || !video.paused) return;
+  video.playsInline = true;
+  if (!video.paused) return;
   roadPlayPending.add(video);
   let pending;
   try {
@@ -107,31 +112,26 @@ function playRoad(video) {
 function bindRoad(video) {
   if (!video) return;
   primeRoad(video);
+  attachRoadSource(video);
   const tryPlay = () => playRoad(video);
   video.addEventListener("loadedmetadata", tryPlay);
   video.addEventListener("canplay", tryPlay);
-  video.addEventListener("pause", () => {
-    if (video === activeRoad()) playRoad(video);
-  });
-  if (video.readyState >= 1) tryPlay();
+  video.addEventListener("pause", tryPlay);
+  tryPlay();
 }
 
-function syncMobileRoads() {
+function keepMobileRoadsPlaying() {
   if (!mobilePortrait || !stage) return;
-  const active = activeRoad();
-  const idle = active === nightRoad ? dayRoad : nightRoad;
-  if (idle && idle !== active) {
-    try { idle.pause(); } catch (error) {}
-  }
-  playRoad(active);
+  playRoad(dayRoad);
+  playRoad(nightRoad);
 }
 
 if (mobilePortrait) {
   [dayRoad, nightRoad].forEach(bindRoad);
-  syncMobileRoads();
+  keepMobileRoadsPlaying();
   const resumeRoad = () => {
     if (document.hidden) return;
-    syncMobileRoads();
+    keepMobileRoadsPlaying();
   };
   document.addEventListener("visibilitychange", resumeRoad);
   window.addEventListener("pageshow", resumeRoad);
@@ -238,7 +238,7 @@ if (mobileVisorHit && stage) {
   mobileVisorHit.addEventListener("click", () => {
     const on = stage.classList.toggle("night");
     mobileVisorHit.setAttribute("aria-pressed", String(on));
-    syncMobileRoads();
+    keepMobileRoadsPlaying();
   });
 }
 
