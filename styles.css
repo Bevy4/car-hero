@@ -1873,6 +1873,7 @@ body {
   background: #ffffff;
   background-color: #ffffff;
   opacity: 0;
+  transition: opacity 140ms linear;
 }
 
 .entry-intro-video.is-ready {

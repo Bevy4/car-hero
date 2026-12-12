@@ -14,7 +14,17 @@ function hydrateDesktopMedia() {
   });
 }
 
-hydrateDesktopMedia();
+let desktopSceneStarted = false;
+
+function startDesktopScene() {
+  if (desktopSceneStarted || portraitLayout.matches) return;
+  desktopSceneStarted = true;
+  hydrateDesktopMedia();
+  [dayRoad, nightRoad].forEach((video) => {
+    attachRoadSource(video);
+    lockPlayback(video);
+  });
+}
 
 function reloadOnLayoutSwitch() {
   if (portraitLayout.matches !== mobilePortrait) location.reload();
@@ -153,7 +163,16 @@ if (mobilePortrait) {
   window.addEventListener("pageshow", resumeRoad);
   window.addEventListener("focus", resumeRoad);
 } else {
-  [dayRoad, nightRoad].forEach(lockPlayback);
+  const introVideo = document.querySelector(".entry-intro-video");
+  if (!introVideo) startDesktopScene();
+  else {
+    if (introVideo.readyState >= 2) startDesktopScene();
+    else {
+      introVideo.addEventListener("loadeddata", startDesktopScene, { once: true });
+      introVideo.addEventListener("error", startDesktopScene, { once: true });
+    }
+    window.setTimeout(startDesktopScene, 1800);
+  }
 }
 
 function fitCanvas(canvas) {
@@ -1739,6 +1758,14 @@ document.addEventListener("keydown", (event) => {
       beginWatch();
     });
     video.addEventListener("canplay", startPlay);
+    video.addEventListener("pause", () => {
+      if (removed || phase !== "play" || video.ended || document.hidden) return;
+      startPlay();
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden || removed || phase !== "play") return;
+      startPlay();
+    });
     video.addEventListener("ended", () => {
       if (phase === "play") startBloom();
     });
