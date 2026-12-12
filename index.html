@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Beverly Li's Portfolio</title>
   <link rel="preload" href="fonts/manjari-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="wide/Final_Intro_4.mp4?v=3" as="video" type="video/mp4" media="(min-width: 701px) and (min-height: 521px)">
+  <link rel="preload" href="wide/Final_Intro_4.mp4?v=4" as="video" type="video/mp4" media="(min-width: 701px) and (min-height: 521px)">
   <style>
     @media (min-width: 701px) and (min-height: 521px),
            (min-width: 701px) and (orientation: portrait) {
@@ -16,7 +16,7 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="styles.css?v=152">
+  <link rel="stylesheet" href="styles.css?v=153">
   <link rel="stylesheet" href="components/laptop/laptop.css?v=97">
 </head>
 <body>
@@ -360,7 +360,7 @@
   </div>
 
   <div class="entry-intro" id="entry-intro">
-    <video class="entry-intro-video" data-src="wide/Final_Intro_4.mp4?v=3" autoplay muted playsinline webkit-playsinline preload="auto" fetchpriority="high" disablepictureinpicture></video>
+    <video class="entry-intro-video" data-src="wide/Final_Intro_4.mp4?v=4" autoplay muted playsinline webkit-playsinline preload="auto" fetchpriority="high" disablepictureinpicture></video>
     <div class="entry-intro-veil" aria-hidden="true"></div>
     <button class="entry-intro-skip" type="button" aria-label="Skip intro"><span>SKIP</span></button>
   </div>
@@ -375,24 +375,33 @@
       video.autoplay = true;
       video.preload = "auto";
       if (!video.getAttribute("src") && video.dataset.src) video.src = video.dataset.src;
-      function revealIntroFrame() {
-        if (video.readyState >= 2) video.classList.add("is-ready");
+      function revealIntroPlayback() {
+        if (!video.paused && !video.ended) video.classList.add("is-ready");
       }
       function startIntroPlayback() {
         video.muted = true;
         video.playsInline = true;
-        revealIntroFrame();
-        if (video.readyState < 2 || !video.paused || video.ended) return;
+        if (video.ended) return;
+        if (!video.paused) {
+          revealIntroPlayback();
+          return;
+        }
+        if (video.readyState < 2) return;
         var pending = video.play();
-        if (pending && typeof pending.catch === "function") pending.catch(function () {});
+        if (pending && typeof pending.then === "function") {
+          pending.then(revealIntroPlayback).catch(function () {});
+        } else {
+          revealIntroPlayback();
+        }
       }
+      video.addEventListener("playing", revealIntroPlayback);
       video.addEventListener("loadeddata", startIntroPlayback);
       video.addEventListener("canplay", startIntroPlayback);
       startIntroPlayback();
     })();
   </script>
 
-  <script src="script.js?v=101"></script>
+  <script src="script.js?v=102"></script>
   <script src="components/laptop/laptop.js?v=105"></script>
 </body>
 </html>

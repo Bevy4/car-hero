@@ -166,9 +166,9 @@ if (mobilePortrait) {
   const introVideo = document.querySelector(".entry-intro-video");
   if (!introVideo) startDesktopScene();
   else {
-    if (introVideo.readyState >= 2) startDesktopScene();
+    if (!introVideo.paused && introVideo.readyState >= 2) startDesktopScene();
     else {
-      introVideo.addEventListener("loadeddata", startDesktopScene, { once: true });
+      introVideo.addEventListener("playing", startDesktopScene, { once: true });
       introVideo.addEventListener("error", startDesktopScene, { once: true });
     }
     window.setTimeout(startDesktopScene, 1800);
@@ -1708,7 +1708,9 @@ document.addEventListener("keydown", (event) => {
     let watchingTail = false;
 
     function markReady() {
-      if (video.isConnected && video.readyState >= 2) video.classList.add("is-ready");
+      if (video.isConnected && !video.paused && !video.ended && video.readyState >= 2) {
+        video.classList.add("is-ready");
+      }
     }
 
     function beginWatch() {
@@ -1721,13 +1723,13 @@ document.addEventListener("keydown", (event) => {
       if (removed || phase !== "play" || !video.isConnected) return;
       video.muted = true;
       video.playsInline = true;
-      markReady();
-      if (video.readyState < 2) return;
       if (!video.paused && !video.ended) {
         playStarted = true;
+        markReady();
         beginWatch();
         return;
       }
+      if (video.readyState < 2) return;
       playStarted = true;
       const pending = video.play();
       if (pending && typeof pending.then === "function") {
@@ -1749,7 +1751,6 @@ document.addEventListener("keydown", (event) => {
     }
 
     video.addEventListener("loadeddata", () => {
-      markReady();
       startPlay();
     });
     video.addEventListener("playing", () => {
