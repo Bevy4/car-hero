@@ -1872,10 +1872,6 @@ body {
   pointer-events: none;
   background: #ffffff;
   background-color: #ffffff;
-  opacity: 0;
-}
-
-.entry-intro-video.is-ready {
   opacity: 1;
 }
 

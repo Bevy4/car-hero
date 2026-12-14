@@ -1704,14 +1704,7 @@ document.addEventListener("keydown", (event) => {
     video.setAttribute("playsinline", "");
     video.setAttribute("webkit-playsinline", "");
     video.setAttribute("preload", "auto");
-    let playStarted = false;
     let watchingTail = false;
-
-    function markReady() {
-      if (video.isConnected && !video.paused && !video.ended && video.readyState >= 2) {
-        video.classList.add("is-ready");
-      }
-    }
 
     function beginWatch() {
       if (watchingTail) return;
@@ -1724,20 +1717,14 @@ document.addEventListener("keydown", (event) => {
       video.muted = true;
       video.playsInline = true;
       if (!video.paused && !video.ended) {
-        playStarted = true;
-        markReady();
         beginWatch();
         return;
       }
-      if (video.readyState < 2) return;
-      playStarted = true;
       const pending = video.play();
       if (pending && typeof pending.then === "function") {
         pending.then(() => {
-          markReady();
           beginWatch();
         }).catch(() => {
-          playStarted = false;
           const retry = () => {
             window.removeEventListener("pointerdown", retry);
             startPlay();
@@ -1745,20 +1732,11 @@ document.addEventListener("keydown", (event) => {
           window.addEventListener("pointerdown", retry, { once: true });
         });
       } else {
-        markReady();
         beginWatch();
       }
     }
 
-    video.addEventListener("loadeddata", () => {
-      startPlay();
-    });
-    video.addEventListener("playing", () => {
-      playStarted = true;
-      markReady();
-      beginWatch();
-    });
-    video.addEventListener("canplay", startPlay);
+    video.addEventListener("playing", beginWatch);
     video.addEventListener("pause", () => {
       if (removed || phase !== "play" || video.ended || document.hidden) return;
       startPlay();
