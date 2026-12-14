@@ -5,8 +5,33 @@
 
   function xpAudio(name) {
     const audio = new Audio("sound/" + encodeURIComponent(name) + ".mp3");
-    audio.preload = "auto";
+    audio.preload = "none";
     return audio;
+  }
+
+  function parkImages(root) {
+    if (!root) return;
+    Array.prototype.forEach.call(root.querySelectorAll("img[src]"), (img) => {
+      if (!img.getAttribute("data-src")) img.setAttribute("data-src", img.getAttribute("src"));
+      img.removeAttribute("src");
+    });
+  }
+
+  let laptopMediaReady = false;
+
+  function setImageSrc(img, url) {
+    if (!img || !url) return;
+    img.setAttribute("data-src", url);
+    if (laptopMediaReady) img.src = url;
+  }
+
+  function hydrateImages(root) {
+    if (!root) return;
+    if (root === modal) laptopMediaReady = true;
+    Array.prototype.forEach.call(root.querySelectorAll("img[data-src]"), (img) => {
+      if (!img.getAttribute("src")) img.src = img.getAttribute("data-src");
+    });
+    if (root === modal) preloadLaptopUi();
   }
 
   const xpStartSound = xpAudio("Windows XP Start");
@@ -28,7 +53,7 @@
   function iconButton(kind, label, file, row) {
     return (
       '<button class="desktop-icon desktop-icon-' + kind + '" type="button" aria-label="' + label + '" data-col="0" data-row="' + row + '">' +
-        '<img src="assets/laptop/' + file + '" alt="" draggable="false">' +
+        '<img data-src="assets/laptop/' + file + '" alt="" draggable="false">' +
       "</button>"
     );
   }
@@ -41,8 +66,8 @@
   function projectItem(kind, label, file) {
     return (
       '<button class="project-item project-item-' + kind + '" type="button" aria-label="' + label + '">' +
-        '<img class="project-item-idle" src="assets/laptop/' + file + '.png" alt="" draggable="false">' +
-        '<img class="project-item-hover" src="assets/laptop/' + file + '-hover.png" alt="" draggable="false">' +
+        '<img class="project-item-idle" data-src="assets/laptop/' + file + '.png" alt="" draggable="false">' +
+        '<img class="project-item-hover" data-src="assets/laptop/' + file + '-hover.png" alt="" draggable="false">' +
       "</button>"
     );
   }
@@ -54,7 +79,7 @@
     const height = (WIN_BTN / PROJECT_H) * 100;
     function stateImg(state) {
       return (
-        '<img class="win-btn-state state-' + state + '" src="assets/laptop/win-' + kind + "-" + state +
+        '<img class="win-btn-state state-' + state + '" data-src="assets/laptop/win-' + kind + "-" + state +
         '.png" alt="" draggable="false">'
       );
     }
@@ -85,9 +110,9 @@
           "</svg>" +
         "</button>" +
         '<div class="laptop-frame">' +
-          '<img class="laptop-shell" src="assets/laptop/laptop-template.png" alt="" draggable="false">' +
+          '<img class="laptop-shell" data-src="assets/laptop/laptop-template.png" alt="" draggable="false">' +
           '<div class="laptop-screen">' +
-            '<img class="laptop-wallpaper" src="assets/laptop/wallpaper-bkg.png" alt="" draggable="false">' +
+            '<img class="laptop-wallpaper" data-src="assets/laptop/wallpaper-bkg.png" alt="" draggable="false">' +
             '<div class="laptop-desktop">' +
               '<div class="desktop-items">' +
                 iconButton("projects", "My Projects", "folder-projects.png", 0) +
@@ -95,7 +120,7 @@
                 iconButton("contact", "Contact Me", "folder-contact.png", 2) +
                 iconButton("website", "My Website", "internet-explorer.png", 3) +
                 '<div class="desktop-note">' +
-                  '<img src="assets/laptop/sticky-note.png" alt="" draggable="false">' +
+                  '<img data-src="assets/laptop/sticky-note.png" alt="" draggable="false">' +
                   '<div class="desktop-note-header"></div>' +
                   '<textarea class="desktop-note-body" aria-label="Sticky note" spellcheck="false"></textarea>' +
                   '<button class="desktop-note-close" type="button" aria-label="Close sticky note"></button>' +
@@ -103,23 +128,23 @@
               "</div>" +
               '<div class="laptop-window-clip">' +
                 '<div class="projects-window" role="region" aria-label="My Projects" aria-hidden="true">' +
-                  '<img class="projects-window-frame" src="assets/laptop/project-min.png" alt="" draggable="false">' +
+                  '<img class="projects-window-frame" data-src="assets/laptop/project-min.png" alt="" draggable="false">' +
                   '<div class="projects-titlebar"></div>' +
                   '<button class="win-menu-btn win-menu-btn-file" type="button" aria-label="File" aria-expanded="false"></button>' +
                   '<button class="win-menu-btn win-menu-btn-view" type="button" aria-label="View" aria-expanded="false"></button>' +
                   '<div class="win-menu win-menu-file" role="menu" aria-label="File">' +
-                    '<img class="win-menu-image" src="assets/laptop/file-options.png" alt="" draggable="false">' +
+                    '<img class="win-menu-image" data-src="assets/laptop/file-options.png" alt="" draggable="false">' +
                     '<button class="win-menu-row win-menu-exit" type="button" role="menuitem" aria-label="Exit">' +
-                      '<img src="assets/laptop/hover-selection-exit.png" alt="" draggable="false">' +
+                      '<img data-src="assets/laptop/hover-selection-exit.png" alt="" draggable="false">' +
                     "</button>" +
                   "</div>" +
                   '<div class="win-menu win-menu-view" role="menu" aria-label="View">' +
-                    '<img class="win-menu-image" src="assets/laptop/view-options.png" alt="" draggable="false">' +
+                    '<img class="win-menu-image" data-src="assets/laptop/view-options.png" alt="" draggable="false">' +
                     '<button class="win-menu-row win-menu-max" type="button" role="menuitem" aria-label="Maximize">' +
-                      '<img src="assets/laptop/hover-selection-max.png" alt="" draggable="false">' +
+                      '<img data-src="assets/laptop/hover-selection-max.png" alt="" draggable="false">' +
                     "</button>" +
                     '<button class="win-menu-row win-menu-min" type="button" role="menuitem" aria-label="Minimize">' +
-                      '<img src="assets/laptop/hover-selection-min.png" alt="" draggable="false">' +
+                      '<img data-src="assets/laptop/hover-selection-min.png" alt="" draggable="false">' +
                     "</button>" +
                   "</div>" +
                   projectItem("aca", "ACA", "folder-aca") +
@@ -130,24 +155,24 @@
                   winButton("close", "Close", 1224) +
                 "</div>" +
                 '<div class="internet-website" role="region" aria-label="My Website" aria-hidden="true">' +
-                  '<img class="internet-website-frame" src="assets/laptop/folder-website-min.png" alt="" draggable="false">' +
+                  '<img class="internet-website-frame" data-src="assets/laptop/folder-website-min.png" alt="" draggable="false">' +
                   '<button class="internet-website-viewport" type="button" aria-label="Return to home"></button>' +
                   '<div class="projects-titlebar"></div>' +
                   '<button class="win-menu-btn win-menu-btn-file" type="button" aria-label="File" aria-expanded="false"></button>' +
                   '<button class="win-menu-btn win-menu-btn-view" type="button" aria-label="View" aria-expanded="false"></button>' +
                   '<div class="win-menu win-menu-file" role="menu" aria-label="File">' +
-                    '<img class="win-menu-image" src="assets/laptop/file-options.png" alt="" draggable="false">' +
+                    '<img class="win-menu-image" data-src="assets/laptop/file-options.png" alt="" draggable="false">' +
                     '<button class="win-menu-row win-menu-exit" type="button" role="menuitem" aria-label="Exit">' +
-                      '<img src="assets/laptop/hover-selection-exit.png" alt="" draggable="false">' +
+                      '<img data-src="assets/laptop/hover-selection-exit.png" alt="" draggable="false">' +
                     "</button>" +
                   "</div>" +
                   '<div class="win-menu win-menu-view" role="menu" aria-label="View">' +
-                    '<img class="win-menu-image" src="assets/laptop/view-options.png" alt="" draggable="false">' +
+                    '<img class="win-menu-image" data-src="assets/laptop/view-options.png" alt="" draggable="false">' +
                     '<button class="win-menu-row win-menu-max" type="button" role="menuitem" aria-label="Maximize">' +
-                      '<img src="assets/laptop/hover-selection-max.png" alt="" draggable="false">' +
+                      '<img data-src="assets/laptop/hover-selection-max.png" alt="" draggable="false">' +
                     "</button>" +
                     '<button class="win-menu-row win-menu-min" type="button" role="menuitem" aria-label="Minimize">' +
-                      '<img src="assets/laptop/hover-selection-min.png" alt="" draggable="false">' +
+                      '<img data-src="assets/laptop/hover-selection-min.png" alt="" draggable="false">' +
                     "</button>" +
                   "</div>" +
                   winButton("min", "Minimize", 2085) +
@@ -155,54 +180,54 @@
                   winButton("close", "Close", 2214) +
                 "</div>" +
                 '<div class="resume-window" role="region" aria-label="My Resume" aria-hidden="true">' +
-                  '<img class="resume-window-frame" src="assets/laptop/folder-resume-min.png" alt="" draggable="false">' +
-                  '<img class="resume-doc" src="assets/laptop/resume_pic.png" alt="" draggable="false">' +
+                  '<img class="resume-window-frame" data-src="assets/laptop/folder-resume-min.png" alt="" draggable="false">' +
+                  '<img class="resume-doc" data-src="assets/laptop/resume_pic.png" alt="" draggable="false">' +
                   '<div class="projects-titlebar"></div>' +
                   '<button class="win-menu-btn win-menu-btn-file" type="button" aria-label="File" aria-expanded="false"></button>' +
                   '<button class="win-menu-btn win-menu-btn-view" type="button" aria-label="View" aria-expanded="false"></button>' +
                   '<div class="win-menu win-menu-file" role="menu" aria-label="File">' +
-                    '<img class="win-menu-image" src="assets/laptop/file-options.png" alt="" draggable="false">' +
+                    '<img class="win-menu-image" data-src="assets/laptop/file-options.png" alt="" draggable="false">' +
                     '<button class="win-menu-row win-menu-exit" type="button" role="menuitem" aria-label="Exit">' +
-                      '<img src="assets/laptop/hover-selection-exit.png" alt="" draggable="false">' +
+                      '<img data-src="assets/laptop/hover-selection-exit.png" alt="" draggable="false">' +
                     "</button>" +
                   "</div>" +
                   '<div class="win-menu win-menu-view" role="menu" aria-label="View">' +
-                    '<img class="win-menu-image" src="assets/laptop/view-options.png" alt="" draggable="false">' +
+                    '<img class="win-menu-image" data-src="assets/laptop/view-options.png" alt="" draggable="false">' +
                     '<button class="win-menu-row win-menu-max" type="button" role="menuitem" aria-label="Maximize">' +
-                      '<img src="assets/laptop/hover-selection-max.png" alt="" draggable="false">' +
+                      '<img data-src="assets/laptop/hover-selection-max.png" alt="" draggable="false">' +
                     "</button>" +
                     '<button class="win-menu-row win-menu-min" type="button" role="menuitem" aria-label="Minimize">' +
-                      '<img src="assets/laptop/hover-selection-min.png" alt="" draggable="false">' +
+                      '<img data-src="assets/laptop/hover-selection-min.png" alt="" draggable="false">' +
                     "</button>" +
                   "</div>" +
                   winButton("min", "Minimize", 1051) +
                   winButton("max", "Maximize", 1117) +
                   winButton("close", "Close", 1183) +
                   '<span class="resume-zoom-flicker" aria-hidden="true">' +
-                    '<img src="assets/laptop/zoom-flicker.png" alt="" draggable="false">' +
+                    '<img data-src="assets/laptop/zoom-flicker.png" alt="" draggable="false">' +
                   "</span>" +
                   '<button class="resume-tool resume-tool-zoom" type="button" aria-label="Zoom">' +
-                    '<img src="assets/laptop/zoom-hover.png" alt="" draggable="false">' +
+                    '<img data-src="assets/laptop/zoom-hover.png" alt="" draggable="false">' +
                   "</button>" +
                   '<button class="resume-tool resume-tool-save" type="button" aria-label="Save">' +
-                    '<img src="assets/laptop/save-hover.png" alt="" draggable="false">' +
+                    '<img data-src="assets/laptop/save-hover.png" alt="" draggable="false">' +
                   "</button>" +
                   '<button class="resume-tool resume-tool-contact" type="button" aria-label="Contact Me">' +
-                    '<img src="assets/laptop/contact-hover.png" alt="" draggable="false">' +
+                    '<img data-src="assets/laptop/contact-hover.png" alt="" draggable="false">' +
                   "</button>" +
                 "</div>" +
                 '<div class="contact-window" role="region" aria-label="Contact Me" aria-hidden="true">' +
-                  '<img class="contact-window-frame" src="assets/laptop/folder-contact-min.png" alt="" draggable="false">' +
+                  '<img class="contact-window-frame" data-src="assets/laptop/folder-contact-min.png" alt="" draggable="false">' +
                   '<form class="contact-form" novalidate>' +
                     '<input type="hidden" name="to" value="Beverly Li &lt;beverlyruanli@hotmail.com&gt;">' +
                     '<input class="contact-field contact-from" type="email" name="from" placeholder="Your email address" autocomplete="email" aria-label="From" spellcheck="false">' +
                     '<input class="contact-field contact-subject" type="text" name="subject" placeholder="Subject of your message" autocomplete="off" aria-label="Subject">' +
                     '<textarea class="contact-field contact-body" name="body" aria-label="Message" spellcheck="true"></textarea>' +
                     '<button class="contact-tool contact-tool-send" type="submit" aria-label="Send Message">' +
-                      '<img src="assets/laptop/send-message-hover.png" alt="" draggable="false">' +
+                      '<img data-src="assets/laptop/send-message-hover.png" alt="" draggable="false">' +
                     "</button>" +
                     '<button class="contact-tool contact-tool-new" type="button" aria-label="New Message">' +
-                      '<img src="assets/laptop/new-message-hover.png" alt="" draggable="false">' +
+                      '<img data-src="assets/laptop/new-message-hover.png" alt="" draggable="false">' +
                     "</button>" +
                   "</form>" +
                   '<div class="contact-chrome-mask" aria-hidden="true"></div>' +
@@ -210,18 +235,18 @@
                   '<button class="win-menu-btn win-menu-btn-file" type="button" aria-label="File" aria-expanded="false"></button>' +
                   '<button class="win-menu-btn win-menu-btn-view" type="button" aria-label="View" aria-expanded="false"></button>' +
                   '<div class="win-menu win-menu-file" role="menu" aria-label="File">' +
-                    '<img class="win-menu-image" src="assets/laptop/file-options.png" alt="" draggable="false">' +
+                    '<img class="win-menu-image" data-src="assets/laptop/file-options.png" alt="" draggable="false">' +
                     '<button class="win-menu-row win-menu-exit" type="button" role="menuitem" aria-label="Exit">' +
-                      '<img src="assets/laptop/hover-selection-exit.png" alt="" draggable="false">' +
+                      '<img data-src="assets/laptop/hover-selection-exit.png" alt="" draggable="false">' +
                     "</button>" +
                   "</div>" +
                   '<div class="win-menu win-menu-view" role="menu" aria-label="View">' +
-                    '<img class="win-menu-image" src="assets/laptop/view-options.png" alt="" draggable="false">' +
+                    '<img class="win-menu-image" data-src="assets/laptop/view-options.png" alt="" draggable="false">' +
                     '<button class="win-menu-row win-menu-max" type="button" role="menuitem" aria-label="Maximize">' +
-                      '<img src="assets/laptop/hover-selection-max.png" alt="" draggable="false">' +
+                      '<img data-src="assets/laptop/hover-selection-max.png" alt="" draggable="false">' +
                     "</button>" +
                     '<button class="win-menu-row win-menu-min" type="button" role="menuitem" aria-label="Minimize">' +
-                      '<img src="assets/laptop/hover-selection-min.png" alt="" draggable="false">' +
+                      '<img data-src="assets/laptop/hover-selection-min.png" alt="" draggable="false">' +
                     "</button>" +
                   "</div>" +
                   winButton("min", "Minimize", 1286) +
@@ -230,30 +255,30 @@
                 "</div>" +
               "</div>" +
             "</div>" +
-            '<img class="laptop-taskbar" src="assets/laptop/taskbar.png" alt="" draggable="false">' +
+            '<img class="laptop-taskbar" data-src="assets/laptop/taskbar.png" alt="" draggable="false">' +
             '<button class="tray-toggle" type="button" aria-label="Tray" aria-pressed="false">' +
-              '<img src="assets/laptop/taskbar-inactive.png" alt="" draggable="false">' +
+              '<img data-src="assets/laptop/taskbar-inactive.png" alt="" draggable="false">' +
             "</button>" +
             '<div class="taskbar-clock"><span class="taskbar-clock-time"></span></div>' +
             '<button class="program-tab" type="button" aria-label="My Projects" aria-hidden="true" aria-pressed="false">' +
-              '<img class="program-tab-state state-inactive" src="assets/laptop/program-tab-inactive.png" alt="" draggable="false">' +
-              '<img class="program-tab-state state-hover" src="assets/laptop/program-tab-hover.png" alt="" draggable="false">' +
-              '<img class="program-tab-state state-active" src="assets/laptop/program-tab-active.png" alt="" draggable="false">' +
+              '<img class="program-tab-state state-inactive" data-src="assets/laptop/program-tab-inactive.png" alt="" draggable="false">' +
+              '<img class="program-tab-state state-hover" data-src="assets/laptop/program-tab-hover.png" alt="" draggable="false">' +
+              '<img class="program-tab-state state-active" data-src="assets/laptop/program-tab-active.png" alt="" draggable="false">' +
             "</button>" +
             '<button class="program-tab program-tab-website" type="button" aria-label="My Website" aria-hidden="true" aria-pressed="false">' +
-              '<img class="program-tab-state state-inactive" src="assets/laptop/ie-tab-inactive.png" alt="" draggable="false">' +
-              '<img class="program-tab-state state-hover" src="assets/laptop/ie-tab-hover.png" alt="" draggable="false">' +
-              '<img class="program-tab-state state-active" src="assets/laptop/ie-tab-active.png" alt="" draggable="false">' +
+              '<img class="program-tab-state state-inactive" data-src="assets/laptop/ie-tab-inactive.png" alt="" draggable="false">' +
+              '<img class="program-tab-state state-hover" data-src="assets/laptop/ie-tab-hover.png" alt="" draggable="false">' +
+              '<img class="program-tab-state state-active" data-src="assets/laptop/ie-tab-active.png" alt="" draggable="false">' +
             "</button>" +
             '<button class="program-tab program-tab-resume" type="button" aria-label="My Resume" aria-hidden="true" aria-pressed="false">' +
-              '<img class="program-tab-state state-inactive" src="assets/laptop/resume-start-inactive.png" alt="" draggable="false">' +
-              '<img class="program-tab-state state-hover" src="assets/laptop/resume-tab-hover.png" alt="" draggable="false">' +
-              '<img class="program-tab-state state-active" src="assets/laptop/resume-tab-active.png" alt="" draggable="false">' +
+              '<img class="program-tab-state state-inactive" data-src="assets/laptop/resume-start-inactive.png" alt="" draggable="false">' +
+              '<img class="program-tab-state state-hover" data-src="assets/laptop/resume-tab-hover.png" alt="" draggable="false">' +
+              '<img class="program-tab-state state-active" data-src="assets/laptop/resume-tab-active.png" alt="" draggable="false">' +
             "</button>" +
             '<button class="program-tab program-tab-contact" type="button" aria-label="Contact Me" aria-hidden="true" aria-pressed="false">' +
-              '<img class="program-tab-state state-inactive" src="assets/laptop/contact-tab-inactive.png" alt="" draggable="false">' +
-              '<img class="program-tab-state state-hover" src="assets/laptop/contact-tab-hover.png" alt="" draggable="false">' +
-              '<img class="program-tab-state state-active" src="assets/laptop/contact-tab-active.png" alt="" draggable="false">' +
+              '<img class="program-tab-state state-inactive" data-src="assets/laptop/contact-tab-inactive.png" alt="" draggable="false">' +
+              '<img class="program-tab-state state-hover" data-src="assets/laptop/contact-tab-hover.png" alt="" draggable="false">' +
+              '<img class="program-tab-state state-active" data-src="assets/laptop/contact-tab-active.png" alt="" draggable="false">' +
             "</button>" +
             '<button class="start-button" type="button" aria-label="Start" aria-expanded="false"></button>' +
             '<div class="start-menu" role="menu" aria-label="Start menu"></div>' +
@@ -262,6 +287,7 @@
         "</div>" +
       "</div>" +
     "</div>";
+  parkImages(modal);
   document.body.appendChild(modal);
 
   const acaModal = document.createElement("div");
@@ -309,20 +335,19 @@
           "</svg>" +
         "</a>" +
         '<div class="aca-viewer">' +
-          '<img class="aca-sheet" src="assets/laptop/resume_pic.png" alt="My Resume" draggable="false">' +
+          '<img class="aca-sheet" data-src="assets/laptop/resume_pic.png" alt="My Resume" draggable="false">' +
         "</div>" +
       "</div>" +
     "</div>";
+  parkImages(resumeView);
   document.body.appendChild(resumeView);
   const resumeViewClose = resumeView.querySelector(".aca-modal-close");
   const resumeViewScene = resumeView.querySelector(".aca-modal-scene");
   const resumeViewSheet = resumeView.querySelector(".aca-sheet");
-  if (resumeViewSheet) {
-    const warmResume = () => {
-      if (resumeViewSheet.decode) resumeViewSheet.decode().catch(() => {});
-    };
-    if (resumeViewSheet.complete && resumeViewSheet.naturalWidth) warmResume();
-    else resumeViewSheet.addEventListener("load", warmResume, { once: true });
+  function warmResumeSheet() {
+    if (!resumeViewSheet) return;
+    hydrateImages(resumeView);
+    if (resumeViewSheet.decode) resumeViewSheet.decode().catch(() => {});
   }
   const acaClose = acaModal.querySelector(".aca-modal-close");
   const acaScene = acaModal.querySelector(".aca-modal-scene");
@@ -353,7 +378,7 @@
   function setTray(open) {
     trayOpen = open;
     if (!trayToggle || !trayIcon) return;
-    trayIcon.src = open ? "assets/laptop/taskbar-active.png" : "assets/laptop/taskbar-inactive.png";
+    setImageSrc(trayIcon, open ? "assets/laptop/taskbar-active.png" : "assets/laptop/taskbar-inactive.png");
     trayToggle.setAttribute("aria-pressed", open ? "true" : "false");
   }
 
@@ -395,14 +420,14 @@
       '<button class="menu-row" type="button" role="menuitem" data-action="' + action +
       '" aria-label="' + label + '" style="left:' + left.toFixed(3) + "%;top:" + top.toFixed(3) +
       "%;width:" + width.toFixed(3) + "%;height:" + height.toFixed(3) + '%">' +
-      '<img class="menu-row-hover" src="assets/laptop/' + file + '" alt="" draggable="false">' +
+      '<img class="menu-row-hover" data-src="assets/laptop/' + file + '" alt="" draggable="false">' +
       "</button>"
     );
   }
 
   if (startMenu) {
     startMenu.innerHTML =
-      '<img class="start-menu-image" src="assets/laptop/start-menu.png" alt="" draggable="false">' +
+      '<img class="start-menu-image" data-src="assets/laptop/start-menu.png" alt="" draggable="false">' +
       menuRow(20, 146, 360, 72, "internet", "internet-explorer-start-hover.png", "Internet") +
       menuRow(20, 218, 360, 72, "email", "mail-start-hover.png", "E-Mails") +
       menuRow(16, 302, 352, 80, "projects", "projects-start-hover.png", "My Projects") +
@@ -414,7 +439,7 @@
 
   if (startFlyout) {
     startFlyout.innerHTML =
-      '<img class="start-flyout-image" src="assets/laptop/recently-used.png" alt="" draggable="false">';
+      '<img class="start-flyout-image" data-src="assets/laptop/recently-used.png" alt="" draggable="false">';
   }
 
   function closeFlyout() {
@@ -448,7 +473,10 @@
   const projectsIcon = modal.querySelector(".desktop-icon-projects");
   const projectsTab = modal.querySelector(".program-tab");
 
-  [
+  function preloadLaptopUi() {
+    if (preloadLaptopUi.done) return;
+    preloadLaptopUi.done = true;
+    [
     "project-min.png",
     "win-min-inactive.png",
     "win-min-hover.png",
@@ -490,9 +518,6 @@
     "folder-ogm-hover.png",
     "folder-bd.png",
     "folder-bd-hover.png",
-    "ACA-exp.png",
-    "OGM-exp.png",
-    "BD-exp.png",
     "folder-website-min.png",
     "folder-website-max.png",
     "folder-contact-min.png",
@@ -502,10 +527,11 @@
     "contact-tab-active.png",
     "send-message-hover.png",
     "new-message-hover.png"
-  ].forEach((file) => {
-    const img = new Image();
-    img.src = "assets/laptop/" + file;
-  });
+    ].forEach((file) => {
+      const img = new Image();
+      img.src = "assets/laptop/" + file;
+    });
+  }
 
   const projectsFrame = projectsWindow ? projectsWindow.querySelector(".projects-window-frame") : null;
   const projectsMinBtn = projectsWindow ? projectsWindow.querySelector(".win-btn-min") : null;
@@ -569,7 +595,7 @@
       ["max", "min"].forEach((kind) => {
         const tint = document.createElement("img");
         tint.className = "view-option-tint view-option-tint-" + kind;
-        tint.src = "assets/laptop/view-options.png";
+        setImageSrc(tint, "assets/laptop/view-options.png");
         tint.alt = "";
         tint.draggable = false;
         tint.setAttribute("aria-hidden", "true");
@@ -586,9 +612,9 @@
     const inactive = button.querySelector(".state-inactive");
     const hover = button.querySelector(".state-hover");
     const active = button.querySelector(".state-active");
-    if (inactive) inactive.src = "assets/laptop/win-" + kind + "-inactive.png";
-    if (hover) hover.src = "assets/laptop/win-" + kind + "-hover.png";
-    if (active) active.src = "assets/laptop/win-" + kind + "-active.png";
+    if (inactive) setImageSrc(inactive, "assets/laptop/win-" + kind + "-inactive.png");
+    if (hover) setImageSrc(hover, "assets/laptop/win-" + kind + "-hover.png");
+    if (active) setImageSrc(active, "assets/laptop/win-" + kind + "-active.png");
   }
 
   const MENU_SCALE = 0.5;
@@ -619,7 +645,7 @@
       projectsMaxBtn.setAttribute("aria-label", maximized ? "Restore" : "Maximize");
     }
     setWindowButtonImages(projectsMaxBtn, maximized ? "restore" : "max");
-    if (projectsFrame) projectsFrame.src = "assets/laptop/project-max.png";
+    if (projectsFrame) setImageSrc(projectsFrame, "assets/laptop/project-max.png");
     syncViewOptions(projectsWindow);
   }
 
@@ -633,7 +659,7 @@
       projectsMaxBtn.setAttribute("aria-label", "Maximize");
     }
     setWindowButtonImages(projectsMaxBtn, "max");
-    if (projectsFrame) projectsFrame.src = "assets/laptop/project-min.png";
+    if (projectsFrame) setImageSrc(projectsFrame, "assets/laptop/project-min.png");
     syncViewOptions(projectsWindow);
   }
 
@@ -1013,7 +1039,7 @@
       websiteMaxBtn.setAttribute("aria-label", maximized ? "Restore" : "Maximize");
     }
     setWindowButtonImages(websiteMaxBtn, maximized ? "restore" : "max");
-    if (websiteFrame) websiteFrame.src = "assets/laptop/folder-website-max.png";
+    if (websiteFrame) setImageSrc(websiteFrame, "assets/laptop/folder-website-max.png");
     placeWindowButton(websiteViewport, 6, 421, 2682, 1213, 2694, 1700);
     syncViewOptions(websiteWindow);
   }
@@ -1028,7 +1054,7 @@
       websiteMaxBtn.setAttribute("aria-label", "Maximize");
     }
     setWindowButtonImages(websiteMaxBtn, "max");
-    if (websiteFrame) websiteFrame.src = "assets/laptop/folder-website-min.png";
+    if (websiteFrame) setImageSrc(websiteFrame, "assets/laptop/folder-website-min.png");
     placeWindowButton(websiteViewport, 4, 360, 2294, 1036, WEB_W, WEB_H);
     syncViewOptions(websiteWindow);
   }
@@ -1404,7 +1430,7 @@
       resumeMaxBtn.setAttribute("aria-label", maximized ? "Restore" : "Maximize");
     }
     setWindowButtonImages(resumeMaxBtn, maximized ? "restore" : "max");
-    if (resumeFrame) resumeFrame.src = "assets/laptop/folder-resum-max.png";
+    if (resumeFrame) setImageSrc(resumeFrame, "assets/laptop/folder-resum-max.png");
     placeWindowButton(resumeZoom, 22, 164, 210, 98, 2694, 1700);
     placeWindowButton(resumeZoomFlicker, 20, 162, 218, 106, 2694, 1700);
     placeWindowButton(resumeDoc, 842, 300, 1010, 1306, 2694, 1700);
@@ -1423,7 +1449,7 @@
       resumeMaxBtn.setAttribute("aria-label", "Maximize");
     }
     setWindowButtonImages(resumeMaxBtn, "max");
-    if (resumeFrame) resumeFrame.src = "assets/laptop/folder-resume-min.png";
+    if (resumeFrame) setImageSrc(resumeFrame, "assets/laptop/folder-resume-min.png");
     placeWindowButton(resumeZoom, 22, 164, 210, 98, RESUME_W, RESUME_H);
     placeWindowButton(resumeZoomFlicker, 20, 162, 218, 106, RESUME_W, RESUME_H);
     placeWindowButton(resumeDoc, 170, 302, 940, 1216, RESUME_W, RESUME_H);
@@ -1843,7 +1869,7 @@
       contactMaxBtn.setAttribute("aria-label", maximized ? "Restore" : "Maximize");
     }
     setWindowButtonImages(contactMaxBtn, maximized ? "restore" : "max");
-    if (contactFrame) contactFrame.src = "assets/laptop/folder-contact-max.png";
+    if (contactFrame) setImageSrc(contactFrame, "assets/laptop/folder-contact-max.png");
     placeWindowButton(contactFrom, 237, 429, 2400, 62, CONTACT_MAX_W, CONTACT_MAX_H);
     placeWindowButton(contactSubject, 237, 529, 2400, 62, CONTACT_MAX_W, CONTACT_MAX_H);
     placeWindowButton(contactBody, 43, 665, 2594, 946, CONTACT_MAX_W, CONTACT_MAX_H);
@@ -1863,7 +1889,7 @@
       contactMaxBtn.setAttribute("aria-label", "Maximize");
     }
     setWindowButtonImages(contactMaxBtn, "max");
-    if (contactFrame) contactFrame.src = "assets/laptop/folder-contact-min.png";
+    if (contactFrame) setImageSrc(contactFrame, "assets/laptop/folder-contact-min.png");
     placeWindowButton(contactFrom, 203, 367, 1268, 53, CONTACT_W, CONTACT_H);
     placeWindowButton(contactSubject, 203, 453, 1268, 53, CONTACT_W, CONTACT_H);
     placeWindowButton(contactBody, 37, 569, 1432, 810, CONTACT_W, CONTACT_H);
@@ -2614,6 +2640,7 @@
 
   function openResumeView() {
     if (!resumeView) return;
+    warmResumeSheet();
     const token = ++resumeViewToken;
     const ready = resumeViewSheet && resumeViewSheet.complete && resumeViewSheet.naturalWidth
       ? Promise.resolve()
@@ -2643,6 +2670,7 @@
 
   function openLaptopModal() {
     if (modal.classList.contains("is-shown")) return;
+    hydrateImages(modal);
     if (typeof window.stopRadioOnOverlayOpen === "function") window.stopRadioOnOverlayOpen();
     laptopCloseToken += 1;
     startClock();
@@ -2684,6 +2712,7 @@
     }
   }
 
+  hit.addEventListener("pointerenter", () => hydrateImages(modal), { once: true });
   hit.addEventListener("click", openLaptopModal);
   hit.addEventListener("keydown", (event) => {
     if (event.key === "Enter" || event.key === " ") {
