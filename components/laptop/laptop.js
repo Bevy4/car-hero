@@ -290,6 +290,14 @@
   parkImages(modal);
   document.body.appendChild(modal);
 
+  if (!document.querySelector("link[data-aca-fonts]")) {
+    const acaFonts = document.createElement("link");
+    acaFonts.rel = "stylesheet";
+    acaFonts.setAttribute("data-aca-fonts", "");
+    acaFonts.href = "https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;600;700&family=Libre+Bodoni:ital,wght@1,600&display=swap";
+    document.head.appendChild(acaFonts);
+  }
+
   const acaModal = document.createElement("div");
   acaModal.className = "aca-modal";
   acaModal.id = "aca-modal";
@@ -297,6 +305,23 @@
   acaModal.setAttribute("aria-modal", "false");
   acaModal.setAttribute("aria-hidden", "true");
   acaModal.setAttribute("aria-label", "ACA case study");
+  function acaNavItem(id, label, active) {
+    return (
+      '<button class="aca-nav-item' + (active ? " is-active" : "") + '" type="button" data-aca-target="' + id + '">' +
+        '<span class="aca-nav-dot" aria-hidden="true"></span>' +
+        "<span>" + label + "</span>" +
+      "</button>"
+    );
+  }
+
+  function acaSection(id, title) {
+    return (
+      '<section class="aca-section" id="' + id + '">' +
+        "<h2>" + title + "</h2>" +
+      "</section>"
+    );
+  }
+
   acaModal.innerHTML =
     '<div class="aca-modal-scene">' +
       '<div class="aca-modal-pop">' +
@@ -306,7 +331,206 @@
           "</svg>" +
         "</button>" +
         '<div class="aca-viewer">' +
-          '<img class="aca-sheet" data-file="ACA-exp.png" data-src="assets/laptop/ACA-exp.png" alt="" draggable="false" hidden>' +
+          '<nav class="aca-nav" aria-label="ACA case study sections" hidden>' +
+            acaNavItem("aca-overview", "Overview", true) +
+            acaNavItem("aca-problem", "Problem", false) +
+            acaNavItem("aca-research", "Research", false) +
+            acaNavItem("aca-process", "Process", false) +
+            acaNavItem("aca-results", "Results", false) +
+            acaNavItem("aca-reflections", "Reflections", false) +
+          "</nav>" +
+          '<article class="aca-case" hidden>' +
+            '<section class="aca-hero" id="aca-overview">' +
+              '<div class="aca-hero-copy">' +
+                '<div class="aca-hero-brand">' +
+                  '<img class="aca-hero-logo" data-src="assets/laptop/ACA/aca-logo.svg" alt="ACA" draggable="false">' +
+                  "<p>Architectural Construction Alliance</p>" +
+                "</div>" +
+                "<h1>Bridging Speed &amp; Clarity</h1>" +
+                '<ul class="aca-hero-badges">' +
+                  '<li class="is-shipped"><span class="aca-badge-dot" aria-hidden="true"></span><span>SHIPPED</span></li>' +
+                  "<li><span>PRODUCT DESIGNER</span></li>" +
+                  "<li><span>CALCULATOR</span></li>" +
+                "</ul>" +
+                '<p class="aca-tldr-label">TL;DR</p>' +
+                '<p class="aca-tldr">I designed a cost calculator to take the guesswork out of early renovation budgeting for Los Angeles homeowners. By cutting down estimation time for both homeowners and builders, the tool helped turn slow weeks into <strong>2–3 new qualified project leads per week</strong>.</p>' +
+                '<dl class="aca-meta">' +
+                  "<div><dt>MY ROLE</dt><dd>Product Designer</dd></div>" +
+                  "<div><dt>TIMELINE</dt><dd>3 Months, Spring 2025</dd></div>" +
+                  "<div><dt>TEAM</dt><dd>1 Product Manager<br>1 Software Developer<br>1 Content Designer</dd></div>" +
+                  "<div><dt>TOOLS</dt><dd>Figma<br>Adobe Photoshop<br>ChatGPT<br>Wordpress</dd></div>" +
+                "</dl>" +
+              "</div>" +
+              '<figure class="aca-hero-phone">' +
+                '<img data-src="assets/laptop/ACA/mobile-sample.gif" alt="Select Desired Services, 0 of 7 Disciplines Selected" draggable="false">' +
+              "</figure>" +
+            "</section>" +
+            '<section class="aca-section aca-problem" id="aca-problem">' +
+              '<div class="aca-problem-header">' +
+                '<p class="aca-problem-kicker">PROBLEM</p>' +
+                '<div class="aca-problem-heading">' +
+                  '<span class="aca-problem-rule" aria-hidden="true"></span>' +
+                  "<h2>Homeowners &amp; Builders lacked a shared cost baseline</h2>" +
+                "</div>" +
+              "</div>" +
+              '<div class="aca-problem-copy">' +
+                "<p>In order to estimate a build or remodel, Los Angeles homeowners had to chase scattered contractor quotes creating a <strong>slow, confusing experience</strong> with inconsistent pricing.</p>" +
+                "<p>I was tasked with designing a guided cost calculator where homeowners could get a fast, transparent base estimate and builders could connect with budget aligned leads.</p>" +
+                '<p class="aca-problem-constraints">DESIGN CONSTRAINTS</p>' +
+                '<ul class="aca-constraint-list">' +
+                  "<li>" +
+                    '<img data-src="assets/laptop/ACA/balance-icon.svg" alt="" draggable="false">' +
+                    "<span>Balance simplicity for homeowners with accurate lead data for builders</span>" +
+                  "</li>" +
+                  "<li>" +
+                    '<img data-src="assets/laptop/ACA/narrow-icon.svg" alt="" draggable="false">' +
+                    "<span>Keep the questionnaire short so complex scopes don't overwhelm users</span>" +
+                  "</li>" +
+                "</ul>" +
+              "</div>" +
+            "</section>" +
+            '<section class="aca-section aca-research" id="aca-research">' +
+              '<div class="aca-research-header">' +
+                '<p class="aca-research-kicker">RESEARCH</p>' +
+                '<div class="aca-research-heading">' +
+                  '<span class="aca-research-rule" aria-hidden="true"></span>' +
+                  "<h2>Existing estimators felt either too vague or built only for contractors</h2>" +
+                "</div>" +
+              "</div>" +
+              '<p class="aca-research-intro">I audited competing construction calculators and mapped out the experience of a typical Los Angeles homeowner. Most existing tools were either <strong>paid software built for pros</strong> or generic national calculators that ignored LA labor and material costs.</p>' +
+              '<img class="aca-research-map" data-src="assets/laptop/ACA/user-journey-map.svg" alt="Michelle Tan user journey from opening the calculator to agreeing on a set number" draggable="false">' +
+              '<p class="aca-research-transition">At the same time, interviews and early project scoping showed that homeowners weren\'t looking for a binding contract on day one, they wanted <strong>fast, trustworthy cost context</strong> so they could decide whether a project fit their budget before talking to a builder.</p>' +
+              '<img class="aca-research-map aca-research-competitors" data-src="assets/laptop/ACA/competitors-map.svg" alt="Competitor comparison of ACA, STACK, Home-Cost, and Clear Estimates" draggable="false">' +
+            "</section>" +
+            '<section class="aca-section aca-process" id="aca-process">' +
+              '<div class="aca-process-header">' +
+                '<p class="aca-process-kicker">PROCESS</p>' +
+                '<div class="aca-process-heading">' +
+                  '<span class="aca-process-rule" aria-hidden="true"></span>' +
+                  "<h2>Guiding estimate in 3 steps</h2>" +
+                "</div>" +
+              "</div>" +
+              '<p class="aca-process-intro">Rather than building an overwhelming contractor takeoff form, I focused on the essential core loop guided project inputs, an itemized cost breakdown, and a low-friction lead capture step backed by three key UI decisions:</p>' +
+              '<div class="aca-process-step" data-aca-lofi-stagger>' +
+                '<p class="aca-process-index">01</p>' +
+                '<div class="aca-process-main">' +
+                  '<div class="aca-process-copy">' +
+                    "<h3>Bite-Sized Inputs &amp; Quick Ranges</h3>" +
+                    "<p>Broke project scoping into clear, progressive steps with quick-range presets so homeowners don't feel overwhelmed by technical jargon or long questionnaires.</p>" +
+                  "</div>" +
+                  '<div class="aca-process-shots aca-process-shots-lofi">' +
+                    '<img data-src="assets/laptop/ACA/lofi 1.png" alt="Lo-fi Select Project Type screen" draggable="false">' +
+                    '<img data-src="assets/laptop/ACA/lofi 2.png" alt="Lo-fi lot size and quick range screen" draggable="false">' +
+                    '<img data-src="assets/laptop/ACA/lofi 3.png" alt="Lo-fi finish tier selection screen" draggable="false">' +
+                    '<img data-src="assets/laptop/ACA/lofi 4.png" alt="Lo-fi Select Desired Services screen" draggable="false">' +
+                  "</div>" +
+                "</div>" +
+              "</div>" +
+              '<div class="aca-process-step" data-aca-hifi-stagger>' +
+                '<p class="aca-process-index">02</p>' +
+                '<div class="aca-process-main">' +
+                  '<div class="aca-process-copy">' +
+                    "<h3>Visual Finish Tiers</h3>" +
+                    "<p>Structured cards with plain language expectations so non experts can self select realistically without needing contractor experience.</p>" +
+                  "</div>" +
+                  '<div class="aca-process-shots aca-process-shots-hifi">' +
+                    '<img data-src="assets/laptop/ACA/hifi 1.png" alt="Hi-fi project type screen" draggable="false">' +
+                    '<img data-src="assets/laptop/ACA/hifi 2.png" alt="Hi-fi lot size and quick size preset screen" draggable="false">' +
+                    '<img data-src="assets/laptop/ACA/hifi 3.png" alt="Hi-fi project style and finish tier screen" draggable="false">' +
+                    '<img data-src="assets/laptop/ACA/hifi 4.png" alt="Hi-fi Select Desired Services screen" draggable="false">' +
+                  "</div>" +
+                "</div>" +
+              "</div>" +
+              '<div class="aca-process-step" data-aca-merge-stagger>' +
+                '<p class="aca-process-index">03</p>' +
+                '<div class="aca-process-main">' +
+                  '<div class="aca-process-copy">' +
+                    "<h3>Transparent Breakdown Before Lead Capture</h3>" +
+                    "<p>Paired a clear preliminary estimate and cost-driver breakdown so users see genuine value before sharing contact details:</p>" +
+                  "</div>" +
+                  '<div class="aca-process-shots aca-process-shots-single">' +
+                    '<div class="aca-hifi5-frame">' +
+                      '<img data-src="assets/laptop/ACA/hifi 5.png" alt="Hi-fi estimate breakdown screen" draggable="false">' +
+                      '<span class="aca-hifi5-valuation" aria-hidden="true">$0.00</span>' +
+                    "</div>" +
+                  "</div>" +
+                "</div>" +
+              "</div>" +
+            "</section>" +
+            '<section class="aca-section aca-metrics" id="aca-results">' +
+              '<div class="aca-metrics-header">' +
+                '<p class="aca-metrics-kicker">ROLLOUT &amp; METRICS</p>' +
+                '<div class="aca-metrics-heading">' +
+                  '<span class="aca-metrics-rule" aria-hidden="true"></span>' +
+                  "<h2>Validating locally before scaling across ACA's channels</h2>" +
+                "</div>" +
+              "</div>" +
+              '<p class="aca-metrics-intro">To test real world conversion without heavy upfront ad spend, we rolled out the calculator in phases, starting with a local QR-code pilot at Los Angeles rebuild events before launching on ACA’s site.</p>' +
+              '<div class="aca-metrics-impact">' +
+                '<div class="aca-metrics-stat">' +
+                  '<p class="aca-metrics-value">2–3</p>' +
+                  '<p class="aca-metrics-caption">New qualified leads / week</p>' +
+                "</div>" +
+                '<span class="aca-metrics-impact-rule" aria-hidden="true"></span>' +
+                '<p class="aca-metrics-takeaway">Cutting down back-and-forth estimation time helped turn zero-inquiry weeks into consistent weekly consultation leads</p>' +
+              "</div>" +
+              '<div class="aca-metrics-framework">' +
+                '<p class="aca-metrics-framework-kicker">MEASUREMENT FRAMEWORK</p>' +
+                '<dl class="aca-metrics-rows">' +
+                  "<div><dt>North Star</dt><dd>Completed calculator estimates that convert into booked consultation requests.</dd></div>" +
+                  "<div><dt>Leading</dt><dd>QR Scans, calculator start rate, completion rate, ‘Book Consultation’ clicks</dd></div>" +
+                  "<div><dt>Lagging</dt><dd>Weekly consultation requests, signed projects from calculator leads average project value</dd></div>" +
+                  "<div><dt>Guardrails</dt><dd>Form drop-off before completion, error/loading rates, inaccurate estimate reports</dd></div>" +
+                "</dl>" +
+              "</div>" +
+            "</section>" +
+            '<section class="aca-section aca-reflections" id="aca-reflections">' +
+              '<p class="aca-reflections-kicker">REFLECTIONS</p>' +
+              '<div class="aca-reflections-list">' +
+                '<div class="aca-reflection">' +
+                  '<img class="aca-reflection-icon" data-src="assets/laptop/ACA/shape-icon.svg" alt="" draggable="false">' +
+                  "<h3>Shared Language</h3>" +
+                  "<p>Cutting down estimation time helped builders and homeowners align faster on real project needs without getting bogged down in early back and forth.</p>" +
+                "</div>" +
+                '<div class="aca-reflection">' +
+                  '<img class="aca-reflection-icon" data-src="assets/laptop/ACA/room-icon.svg" alt="" draggable="false">' +
+                  "<h3>Room to breath</h3>" +
+                  "<p>Fewer upfront questions kept the flow lightweight and made renovation choices easier for homeowners to navigate with confidence.</p>" +
+                "</div>" +
+                '<div class="aca-reflection">' +
+                  '<img class="aca-reflection-icon" data-src="assets/laptop/ACA/steady-icon.svg" alt="" draggable="false">' +
+                  "<h3>Steady Iteration</h3>" +
+                  "<p>Refining how information was paced through feedback helped turn slow weeks into 2 – 3 qualified project leads per week.</p>" +
+                "</div>" +
+              "</div>" +
+            "</section>" +
+            '<section class="aca-footer" id="aca-footer" aria-label="More projects">' +
+              '<img class="aca-footer-thanks" data-src="assets/laptop/ACA/thankyou_text.svg" alt="thanks for making it this far" draggable="false">' +
+              '<span class="aca-footer-rule" aria-hidden="true"></span>' +
+              '<div class="aca-footer-cards">' +
+                '<button class="aca-footer-card" type="button" data-aca-next="OGM-exp.png" aria-label="Ocean Gate Ministries">' +
+                  '<img class="aca-footer-card-media" data-src="assets/laptop/ACA/ogm_card.png" alt="" draggable="false">' +
+                  '<span class="aca-footer-card-meta">' +
+                    '<span class="aca-footer-card-brand">' +
+                      '<img class="aca-footer-card-icon" data-src="assets/laptop/ACA/ogm_icon.png" alt="" draggable="false">' +
+                      "<span>Ocean Gate Ministries</span>" +
+                    "</span>" +
+                    '<span class="aca-footer-card-shipped"><span class="aca-footer-card-dot" aria-hidden="true"></span><span>SHIPPED</span></span>' +
+                  "</span>" +
+                "</button>" +
+                '<button class="aca-footer-card" type="button" data-aca-next="BD-exp.png" aria-label="Blind Dog Coffee">' +
+                  '<img class="aca-footer-card-media" data-src="assets/laptop/ACA/bd_card.png" alt="" draggable="false">' +
+                  '<span class="aca-footer-card-meta">' +
+                    '<span class="aca-footer-card-brand">' +
+                      '<img class="aca-footer-card-icon" data-src="assets/laptop/ACA/bd_icon.png" alt="" draggable="false">' +
+                      "<span>Blind Dog Coffee</span>" +
+                    "</span>" +
+                    '<span class="aca-footer-card-shipped"><span class="aca-footer-card-dot" aria-hidden="true"></span><span>SHIPPED</span></span>' +
+                  "</span>" +
+                "</button>" +
+              "</div>" +
+            "</section>" +
+          "</article>" +
           '<img class="aca-sheet" data-file="OGM-exp.png" data-src="assets/laptop/OGM-exp.png" alt="" draggable="false" hidden>' +
           '<img class="aca-sheet" data-file="BD-exp.png" data-src="assets/laptop/BD-exp.png" alt="" draggable="false" hidden>' +
         "</div>" +
@@ -352,6 +576,10 @@
   const acaClose = acaModal.querySelector(".aca-modal-close");
   const acaScene = acaModal.querySelector(".aca-modal-scene");
   const acaSheets = Array.prototype.slice.call(acaModal.querySelectorAll(".aca-sheet"));
+  const acaCase = acaModal.querySelector(".aca-case");
+  const acaNav = acaModal.querySelector(".aca-nav");
+  const acaNavItems = acaNav ? Array.prototype.slice.call(acaNav.querySelectorAll(".aca-nav-item")) : [];
+  const acaSections = acaCase ? Array.prototype.slice.call(acaCase.querySelectorAll(".aca-hero, .aca-section")) : [];
 
   const closeButton = modal.querySelector(".laptop-modal-close");
   const desktop = modal.querySelector(".laptop-desktop");
@@ -2548,25 +2776,645 @@
     });
   }
 
+  function alignAcaProblemText() {
+    if (!acaCase || acaCase.hidden || !acaModal.classList.contains("is-aca")) return;
+    const tldr = acaCase.querySelector(".aca-tldr-label");
+    const header = acaCase.querySelector(".aca-problem-header");
+    const copy = acaCase.querySelector(".aca-problem-copy");
+    const bodies = acaCase.querySelectorAll(".aca-problem-copy > p:not(.aca-problem-constraints)");
+    if (!tldr || !header || !copy || !bodies.length) return;
+    const cardLeft = acaCase.getBoundingClientRect().left;
+    const target = Math.max(0, tldr.getBoundingClientRect().left - cardLeft);
+    header.style.marginLeft = target + "px";
+    header.style.maxWidth = "calc(100% - " + target + "px)";
+    const heading = acaCase.querySelector(".aca-problem h2");
+    const constraints = acaCase.querySelector(".aca-problem-constraints");
+    if (!heading || !constraints) return;
+    const copyLeft = copy.getBoundingClientRect().left - cardLeft;
+    const headingLeft = heading.getBoundingClientRect().left - cardLeft;
+    const bodyShift = headingLeft - copyLeft;
+    bodies.forEach((paragraph) => {
+      paragraph.style.marginLeft = bodyShift + "px";
+    });
+    constraints.style.paddingLeft = "0px";
+    constraints.style.marginLeft = bodyShift + "px";
+    const list = acaCase.querySelector(".aca-constraint-list");
+    const pill = list && list.querySelector("li");
+    if (list && pill) {
+      list.style.marginLeft = "0px";
+      const pillShift = constraints.getBoundingClientRect().left + 50 - pill.getBoundingClientRect().left;
+      list.style.marginLeft = pillShift + "px";
+    }
+    alignAcaResearchText();
+    alignAcaProcessText();
+    alignAcaMetricsText();
+  }
+
+  function alignAcaResearchText() {
+    if (!acaCase || acaCase.hidden || !acaModal.classList.contains("is-aca")) return;
+    const tldr = acaCase.querySelector(".aca-tldr-label");
+    const header = acaCase.querySelector(".aca-research-header");
+    const heading = acaCase.querySelector(".aca-research h2");
+    const texts = acaCase.querySelectorAll(".aca-research-intro, .aca-research-transition");
+    const maps = acaCase.querySelectorAll(".aca-research-map");
+    if (!tldr || !header || !heading || !texts.length) return;
+    const section = acaCase.querySelector(".aca-research");
+    const cardLeft = acaCase.getBoundingClientRect().left;
+    const target = Math.max(0, tldr.getBoundingClientRect().left - cardLeft);
+    header.style.marginLeft = target + "px";
+    header.style.maxWidth = "calc(100% - " + target + "px)";
+    const sectionLeft = section.getBoundingClientRect().left - cardLeft;
+    const headingLeft = heading.getBoundingClientRect().left - cardLeft;
+    texts.forEach((paragraph) => {
+      paragraph.style.marginLeft = (headingLeft - sectionLeft) + "px";
+    });
+    const intro = acaCase.querySelector(".aca-research-intro");
+    const bodyLeft = intro.getBoundingClientRect().left - section.getBoundingClientRect().left;
+    const bodyWidth = heading.getBoundingClientRect().width;
+    maps.forEach((map) => {
+      map.style.marginLeft = bodyLeft + "px";
+      map.style.marginRight = "0px";
+      map.style.width = bodyWidth + "px";
+      map.style.maxWidth = "100%";
+      map.style.height = "auto";
+    });
+    alignAcaProcessText();
+  }
+
+  function alignAcaProcessText() {
+    if (!acaCase || acaCase.hidden || !acaModal.classList.contains("is-aca")) return;
+    const tldr = acaCase.querySelector(".aca-tldr-label");
+    const header = acaCase.querySelector(".aca-process-header");
+    const heading = acaCase.querySelector(".aca-process h2");
+    const intro = acaCase.querySelector(".aca-process-intro");
+    const steps = acaCase.querySelectorAll(".aca-process-step");
+    const shots = acaCase.querySelectorAll(".aca-process-shots");
+    if (!tldr || !header || !heading || !intro || !steps.length) return;
+    const section = acaCase.querySelector(".aca-process");
+    const cardLeft = acaCase.getBoundingClientRect().left;
+    const target = Math.max(0, tldr.getBoundingClientRect().left - cardLeft);
+    header.style.marginLeft = target + "px";
+    header.style.maxWidth = "calc(100% - " + target + "px)";
+    const sectionLeft = section.getBoundingClientRect().left - cardLeft;
+    const headingLeft = heading.getBoundingClientRect().left - cardLeft;
+    const bodyShift = headingLeft - sectionLeft;
+    const researchHeading = acaCase.querySelector(".aca-research h2");
+    const measure = Math.max(0, researchHeading ? researchHeading.getBoundingClientRect().width : heading.getBoundingClientRect().width);
+    const indexColumn = Math.max(0, headingLeft - target);
+    intro.style.marginLeft = bodyShift + "px";
+    intro.style.maxWidth = measure + "px";
+    steps.forEach((step) => {
+      step.style.marginLeft = target + "px";
+      step.style.width = "calc(100% - " + target + "px)";
+      step.style.maxWidth = "calc(100% - " + target + "px)";
+      step.style.gridTemplateColumns = indexColumn + "px minmax(0, 1fr)";
+      step.style.columnGap = "0px";
+    });
+    shots.forEach((row) => {
+      row.style.marginLeft = "0px";
+      row.style.width = measure + "px";
+      row.style.maxWidth = "100%";
+    });
+    alignAcaMetricsText();
+  }
+
+  function alignAcaMetricsText() {
+    if (!acaCase || acaCase.hidden || !acaModal.classList.contains("is-aca")) return;
+    const tldr = acaCase.querySelector(".aca-tldr-label");
+    const header = acaCase.querySelector(".aca-metrics-header");
+    const heading = acaCase.querySelector(".aca-metrics h2");
+    const intro = acaCase.querySelector(".aca-metrics-intro");
+    const impact = acaCase.querySelector(".aca-metrics-impact");
+    const framework = acaCase.querySelector(".aca-metrics-framework");
+    if (!tldr || !header || !heading || !intro || !impact || !framework) return;
+    const section = acaCase.querySelector(".aca-metrics");
+    const cardLeft = acaCase.getBoundingClientRect().left;
+    const target = Math.max(0, tldr.getBoundingClientRect().left - cardLeft);
+    header.style.marginLeft = target + "px";
+    header.style.maxWidth = "calc(100% - " + target + "px)";
+    const sectionLeft = section.getBoundingClientRect().left - cardLeft;
+    const headingLeft = heading.getBoundingClientRect().left - cardLeft;
+    const bodyShift = headingLeft - sectionLeft;
+    const researchHeading = acaCase.querySelector(".aca-research h2");
+    const measure = Math.max(0, researchHeading ? researchHeading.getBoundingClientRect().width : heading.getBoundingClientRect().width);
+    const caseWidth = acaCase.getBoundingClientRect().width;
+    const cardWidth = Math.max(measure, Math.max(0, caseWidth - bodyShift - target));
+    intro.style.marginLeft = bodyShift + "px";
+    intro.style.maxWidth = measure + "px";
+    [impact, framework].forEach((block) => {
+      block.style.marginLeft = bodyShift + "px";
+      block.style.width = cardWidth + "px";
+      block.style.maxWidth = "100%";
+    });
+    alignAcaReflectionsText();
+  }
+
+  function alignAcaReflectionsText() {
+    if (!acaCase || acaCase.hidden || !acaModal.classList.contains("is-aca")) return;
+    const tldr = acaCase.querySelector(".aca-tldr-label");
+    const kicker = acaCase.querySelector(".aca-reflections-kicker");
+    const list = acaCase.querySelector(".aca-reflections-list");
+    if (!tldr || !kicker || !list) return;
+    const section = acaCase.querySelector(".aca-reflections");
+    const cardLeft = acaCase.getBoundingClientRect().left;
+    const target = Math.max(0, tldr.getBoundingClientRect().left - cardLeft);
+    kicker.style.marginLeft = target + "px";
+    const metricsHeading = acaCase.querySelector(".aca-metrics h2");
+    const researchHeading = acaCase.querySelector(".aca-research h2");
+    const guide = metricsHeading || researchHeading;
+    if (!guide || !section) return;
+    const bodyShift = guide.getBoundingClientRect().left - section.getBoundingClientRect().left;
+    const caseWidth = acaCase.getBoundingClientRect().width;
+    const width = Math.max(0, caseWidth - (guide.getBoundingClientRect().left - cardLeft) - target);
+    list.style.marginLeft = bodyShift + "px";
+    list.style.width = width + "px";
+    list.style.maxWidth = "100%";
+  }
+
+  function setAcaNavActive(id) {
+    acaNavItems.forEach((item) => {
+      const active = item.dataset.acaTarget === id;
+      item.classList.toggle("is-active", active);
+      if (active) item.setAttribute("aria-current", "true");
+      else item.removeAttribute("aria-current");
+    });
+  }
+
+  function updateAcaNavFromScroll() {
+    if (!acaModal.classList.contains("is-aca") || !acaScene || !acaSections.length) return;
+    const marker = acaScene.getBoundingClientRect().top + 120;
+    let current = acaSections[0];
+    acaSections.forEach((section) => {
+      if (section.getBoundingClientRect().top <= marker) current = section;
+    });
+    if (current) setAcaNavActive(current.id);
+    updateAcaProcessIndices();
+  }
+
+  function updateAcaProcessIndices() {
+    if (!acaModal.classList.contains("is-aca") || !acaCase || !acaScene) return;
+    const steps = acaCase.querySelectorAll(".aca-process-step");
+    if (!steps.length) return;
+    const marker = acaScene.getBoundingClientRect().top + 48;
+    let active = null;
+    steps.forEach((step) => {
+      if (step.getBoundingClientRect().top <= marker) active = step;
+    });
+    steps.forEach((step) => {
+      const index = step.querySelector(".aca-process-index");
+      if (!index) return;
+      const rect = step.getBoundingClientRect();
+      const isPassed = rect.bottom <= marker;
+      const isActive = !isPassed && step === active;
+      index.classList.toggle("is-active", !!isActive);
+      index.classList.toggle("is-passed", isPassed);
+    });
+  }
+
+  let acaLofiStaggerObserver = null;
+  let acaHifiStaggerObserver = null;
+  let acaMergeStaggerObserver = null;
+  let acaMergeLayer = null;
+  let acaMergePlayed = false;
+  let acaMergeToken = 0;
+
+  function getAcaProcessShotEls(stepAttr, rowSelector) {
+    if (!acaCase) return null;
+    const step = acaCase.querySelector(stepAttr);
+    if (!step) return null;
+    const row = step.querySelector(rowSelector);
+    if (!row) return null;
+    return { step, row };
+  }
+
+  function clearAcaHifiDealVars(row) {
+    Array.prototype.forEach.call(row.querySelectorAll("img"), (img) => {
+      img.style.removeProperty("--deal-x");
+      img.style.removeProperty("--deal-z");
+    });
+  }
+
+  function prepareAcaHifiDeal(row) {
+    const imgs = row.querySelectorAll("img");
+    if (!imgs.length) return;
+    // offsetLeft ignores CSS transforms, so stacked cards still measure true layout slots
+    const originLeft = imgs[0].offsetLeft;
+    Array.prototype.forEach.call(imgs, (img, index) => {
+      const dealX = originLeft - img.offsetLeft;
+      img.style.setProperty("--deal-x", dealX + "px");
+      img.style.setProperty("--deal-z", String(imgs.length - index));
+    });
+  }
+
+  const ACA_HIFI5_VALUATION = 1220600;
+  const ACA_HIFI_MERGE_DURATION = 1000;
+  const ACA_HIFI_MERGE_STAGGER = 260;
+
+  function formatAcaHifi5Valuation(value) {
+    return (
+      "$" +
+      Number(value).toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      })
+    );
+  }
+
+  function getAcaHifi5ValuationEl() {
+    return acaCase ? acaCase.querySelector(".aca-hifi5-valuation") : null;
+  }
+
+  function resetAcaHifi5Valuation() {
+    const el = getAcaHifi5ValuationEl();
+    if (!el) return;
+    el.textContent = formatAcaHifi5Valuation(0);
+    el.classList.remove("is-live");
+  }
+
+  function settleAcaHifi5Valuation() {
+    const el = getAcaHifi5ValuationEl();
+    if (!el) return;
+    el.textContent = formatAcaHifi5Valuation(ACA_HIFI5_VALUATION);
+    el.classList.add("is-live");
+  }
+
+  function playAcaHifi5ValuationCount(durationMs, token) {
+    const el = getAcaHifi5ValuationEl();
+    if (!el) return;
+    el.classList.add("is-live");
+    el.textContent = formatAcaHifi5Valuation(0);
+    const start = performance.now();
+    // Ease close to cubic-bezier(0.22, 1, 0.36, 1)
+    const ease = (t) => 1 - Math.pow(1 - t, 3.7);
+    const step = (now) => {
+      if (token !== acaMergeToken) return;
+      const t = Math.min(1, (now - start) / durationMs);
+      el.textContent = formatAcaHifi5Valuation(ACA_HIFI5_VALUATION * ease(t));
+      if (t < 1) {
+        window.requestAnimationFrame(step);
+        return;
+      }
+      el.textContent = formatAcaHifi5Valuation(ACA_HIFI5_VALUATION);
+    };
+    window.requestAnimationFrame(step);
+  }
+
+  function clearAcaHifiMerge() {
+    acaMergeToken += 1;
+    acaMergePlayed = false;
+    if (acaMergeLayer) {
+      acaMergeLayer.remove();
+      acaMergeLayer = null;
+    }
+    resetAcaHifi5Valuation();
+  }
+
+  function playAcaLofiRise(row) {
+    if (row.classList.contains("is-in")) return;
+    row.classList.add("is-armed");
+    window.requestAnimationFrame(() => {
+      row.classList.add("is-in");
+    });
+  }
+
+  function playAcaHifiDeal(row) {
+    if (row.classList.contains("is-in")) return;
+    prepareAcaHifiDeal(row);
+    row.classList.add("is-armed");
+    window.requestAnimationFrame(() => {
+      row.classList.add("is-in");
+    });
+  }
+
+  function playAcaHifiMerge() {
+    if (acaMergePlayed || !acaCase) return;
+    const hifi = getAcaProcessShotEls("[data-aca-hifi-stagger]", ".aca-process-shots-hifi");
+    const merge = getAcaProcessShotEls("[data-aca-merge-stagger]", ".aca-process-shots-single");
+    if (!hifi || !merge) return;
+    const sources = hifi.row.querySelectorAll("img");
+    const target = merge.row.querySelector("img");
+    if (!sources.length || !target) return;
+
+    const rootRect = acaCase.getBoundingClientRect();
+    const targetRect = target.getBoundingClientRect();
+    if (targetRect.width < 2 || targetRect.height < 2) return;
+
+    // Centers in acaCase space so clones scroll with hifi 5 and land on its frame
+    const targetCenterX = targetRect.left - rootRect.left + targetRect.width / 2;
+    const targetCenterY = targetRect.top - rootRect.top + targetRect.height / 2;
+
+    const token = ++acaMergeToken;
+    if (acaMergeLayer) {
+      acaMergeLayer.remove();
+      acaMergeLayer = null;
+    }
+
+    const layer = document.createElement("div");
+    layer.className = "aca-hifi-merge-layer";
+    layer.setAttribute("aria-hidden", "true");
+    acaCase.appendChild(layer);
+    acaMergeLayer = layer;
+
+    const duration = ACA_HIFI_MERGE_DURATION;
+    const stagger = ACA_HIFI_MERGE_STAGGER;
+    const countDuration = duration + stagger * Math.max(0, sources.length - 1);
+    let remaining = 0;
+
+    Array.prototype.forEach.call(sources, (src, index) => {
+      const from = src.getBoundingClientRect();
+      if (from.width < 2 || from.height < 2) return;
+
+      const clone = src.cloneNode(true);
+      clone.className = "aca-hifi-merge-clone";
+      clone.removeAttribute("data-src");
+      clone.alt = "";
+      clone.setAttribute("aria-hidden", "true");
+      clone.draggable = false;
+
+      const fromLeft = from.left - rootRect.left;
+      const fromTop = from.top - rootRect.top;
+      const sourceCenterX = fromLeft + from.width / 2;
+      const sourceCenterY = fromTop + from.height / 2;
+      const scaleX = targetRect.width / from.width;
+      const scaleY = targetRect.height / from.height;
+      const dx = targetCenterX - sourceCenterX;
+      const dy = targetCenterY - sourceCenterY;
+
+      Object.assign(clone.style, {
+        left: fromLeft + "px",
+        top: fromTop + "px",
+        width: from.width + "px",
+        height: from.height + "px",
+        zIndex: String(40 - index),
+      });
+
+      layer.appendChild(clone);
+      remaining += 1;
+
+      const finishClone = () => {
+        if (token !== acaMergeToken) return;
+        clone.remove();
+        remaining -= 1;
+        if (remaining <= 0 && acaMergeLayer === layer) {
+          layer.remove();
+          acaMergeLayer = null;
+        }
+      };
+
+      if (typeof clone.animate !== "function") {
+        finishClone();
+        return;
+      }
+
+      const anim = clone.animate(
+        [
+          {
+            offset: 0,
+            opacity: 1,
+            transform: "translate3d(0, 0, 0) scale(1, 1)",
+          },
+          {
+            offset: 0.4,
+            opacity: 1,
+            transform:
+              "translate3d(" +
+              dx * 0.5 +
+              "px, " +
+              dy * 0.5 +
+              "px, 0) scale(" +
+              (1 + (scaleX - 1) * 0.5) +
+              ", " +
+              (1 + (scaleY - 1) * 0.5) * 0.88 +
+              ")",
+          },
+          {
+            offset: 0.78,
+            opacity: 0.7,
+            transform:
+              "translate3d(" +
+              dx +
+              "px, " +
+              dy +
+              "px, 0) scale(" +
+              scaleX +
+              ", " +
+              scaleY +
+              ")",
+          },
+          {
+            offset: 1,
+            opacity: 0,
+            transform:
+              "translate3d(" +
+              dx +
+              "px, " +
+              dy +
+              "px, 0) scale(" +
+              scaleX +
+              ", " +
+              scaleY +
+              ")",
+          },
+        ],
+        {
+          duration: duration,
+          delay: index * stagger,
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+          fill: "forwards",
+        }
+      );
+
+      anim.finished.then(finishClone).catch(finishClone);
+    });
+
+    if (remaining <= 0) {
+      layer.remove();
+      if (acaMergeLayer === layer) acaMergeLayer = null;
+      return;
+    }
+
+    playAcaHifi5ValuationCount(countDuration, token);
+    acaMergePlayed = true;
+  }
+
+  function resetAcaProcessShotStaggers() {
+    clearAcaHifiMerge();
+    const lofi = getAcaProcessShotEls("[data-aca-lofi-stagger]", ".aca-process-shots-lofi");
+    if (lofi) lofi.row.classList.remove("is-in", "is-armed");
+    const hifi = getAcaProcessShotEls("[data-aca-hifi-stagger]", ".aca-process-shots-hifi");
+    if (hifi) {
+      hifi.row.classList.remove("is-in", "is-armed");
+      clearAcaHifiDealVars(hifi.row);
+    }
+  }
+
+  function setupAcaProcessShotStaggers() {
+    if (!acaCase || !acaScene || !acaModal.classList.contains("is-aca")) return;
+    if (acaLofiStaggerObserver) {
+      acaLofiStaggerObserver.disconnect();
+      acaLofiStaggerObserver = null;
+    }
+    if (acaHifiStaggerObserver) {
+      acaHifiStaggerObserver.disconnect();
+      acaHifiStaggerObserver = null;
+    }
+    if (acaMergeStaggerObserver) {
+      acaMergeStaggerObserver.disconnect();
+      acaMergeStaggerObserver = null;
+    }
+
+    const lofi = getAcaProcessShotEls("[data-aca-lofi-stagger]", ".aca-process-shots-lofi");
+    const hifi = getAcaProcessShotEls("[data-aca-hifi-stagger]", ".aca-process-shots-hifi");
+    const merge = getAcaProcessShotEls("[data-aca-merge-stagger]", ".aca-process-shots-single");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (lofi) {
+      if (reduceMotion) {
+        lofi.row.classList.remove("is-armed");
+        lofi.row.classList.add("is-in");
+      } else {
+        lofi.row.classList.remove("is-in");
+        lofi.row.classList.add("is-armed");
+        acaLofiStaggerObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.intersectionRatio < 0.7) return;
+              playAcaLofiRise(lofi.row);
+              if (acaLofiStaggerObserver) acaLofiStaggerObserver.unobserve(entry.target);
+            });
+          },
+          {
+            root: acaScene,
+            threshold: 0.7,
+          }
+        );
+        acaLofiStaggerObserver.observe(lofi.step);
+      }
+    }
+
+    if (hifi) {
+      if (reduceMotion) {
+        hifi.row.classList.remove("is-armed");
+        clearAcaHifiDealVars(hifi.row);
+        hifi.row.classList.add("is-in");
+      } else {
+        prepareAcaHifiDeal(hifi.row);
+        hifi.row.classList.remove("is-in");
+        hifi.row.classList.add("is-armed");
+        acaHifiStaggerObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.intersectionRatio < 0.7) return;
+              playAcaHifiDeal(hifi.row);
+              if (acaHifiStaggerObserver) acaHifiStaggerObserver.unobserve(entry.target);
+            });
+          },
+          {
+            root: acaScene,
+            threshold: 0.7,
+          }
+        );
+        acaHifiStaggerObserver.observe(hifi.step);
+      }
+    }
+
+    if (merge) {
+      if (reduceMotion) {
+        settleAcaHifi5Valuation();
+      } else {
+        resetAcaHifi5Valuation();
+        acaMergeStaggerObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.intersectionRatio < 0.6) return;
+              playAcaHifiMerge();
+              if (!acaMergePlayed) return;
+              if (acaMergeStaggerObserver) acaMergeStaggerObserver.unobserve(entry.target);
+            });
+          },
+          {
+            root: acaScene,
+            threshold: 0.6,
+          }
+        );
+        acaMergeStaggerObserver.observe(merge.step);
+      }
+    }
+  }
+
+  let acaSectionScrollToken = 0;
+
+  function smoothScrollAcaScene(targetTop) {
+    const start = acaScene.scrollTop;
+    const delta = targetTop - start;
+    if (Math.abs(delta) < 1) return;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) {
+      acaScene.scrollTop = targetTop;
+      return;
+    }
+    const duration = Math.min(820, Math.max(320, Math.abs(delta) * 0.42));
+    const startTime = performance.now();
+    const token = ++acaSectionScrollToken;
+    const ease = (t) => 1 - Math.pow(1 - t, 3);
+    const step = (now) => {
+      if (token !== acaSectionScrollToken || !acaScene) return;
+      const t = Math.min(1, (now - startTime) / duration);
+      acaScene.scrollTop = start + delta * ease(t);
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  function scrollAcaSection(id) {
+    const section = acaCase ? acaCase.querySelector("#" + id) : null;
+    if (!section || !acaScene) return;
+    const top = section.getBoundingClientRect().top - acaScene.getBoundingClientRect().top + acaScene.scrollTop - 28;
+    smoothScrollAcaScene(Math.max(0, top));
+    setAcaNavActive(id);
+  }
+
+  function hydrateAcaCase() {
+    if (!acaCase) return;
+    Array.prototype.forEach.call(acaCase.querySelectorAll("img[data-src]"), (img) => {
+      if (!img.getAttribute("src")) img.src = img.getAttribute("data-src");
+    });
+  }
+
   function openCaseStudy(file, label) {
     const token = ++caseStudyToken;
-    const next = acaSheets.filter((img) => img.dataset.file === file)[0];
+    const isAca = file === "ACA-exp.png";
+    const next = isAca ? acaCase : acaSheets.filter((img) => img.dataset.file === file)[0];
     whenCaseStudyHidden().then(() => {
       if (token !== caseStudyToken || !next) return;
       acaSheets.forEach((img) => {
         if (img !== next) img.removeAttribute("src");
       });
+      if (isAca) {
+        hydrateAcaCase();
+        return Promise.resolve();
+      }
       if (next.dataset.src && next.getAttribute("src") !== next.dataset.src) next.src = next.dataset.src;
       const ready = next.complete && next.naturalWidth ? Promise.resolve() : (next.decode ? next.decode() : Promise.resolve());
       return ready.catch(() => {});
     }).then(() => {
       if (token !== caseStudyToken || !next) return;
+      acaModal.classList.toggle("is-aca", isAca);
+      if (acaCase) acaCase.hidden = !isAca;
+      if (acaNav) acaNav.hidden = !isAca;
       acaSheets.forEach((img) => {
-        const active = img === next;
+        const active = !isAca && img === next;
         img.hidden = !active;
         img.alt = active ? label : "";
       });
       if (acaScene) acaScene.scrollTop = 0;
+      if (isAca) {
+        setAcaNavActive("aca-overview");
+        alignAcaProblemText();
+        updateAcaProcessIndices();
+        resetAcaProcessShotStaggers();
+        setupAcaProcessShotStaggers();
+      }
       acaModal.setAttribute("aria-label", label);
       acaModal.classList.remove("is-open", "is-settled", "is-closing");
       void acaModal.offsetHeight;
@@ -2576,6 +3424,7 @@
         acaModal.setAttribute("aria-modal", "true");
         acaModal.classList.add("is-open");
         acaModal.setAttribute("aria-hidden", "false");
+        if (isAca) alignAcaProblemText();
         const revealScroll = () => {
           if (token !== caseStudyToken || !acaModal.classList.contains("is-open")) return;
           acaModal.classList.add("is-settled");
@@ -2602,6 +3451,11 @@
   function hideCaseStudy() {
     const token = caseStudyToken;
     const wasOpen = acaModal.classList.contains("is-open") || acaModal.classList.contains("is-prep");
+    clearAcaHifiMerge();
+    if (acaMergeStaggerObserver) {
+      acaMergeStaggerObserver.disconnect();
+      acaMergeStaggerObserver = null;
+    }
     acaModal.classList.remove("is-open", "is-prep", "is-settled");
     acaModal.setAttribute("aria-hidden", "true");
     acaModal.setAttribute("aria-modal", "false");
@@ -2759,8 +3613,38 @@
     closeResumeView();
   });
 
+  if (acaNav) {
+    acaNav.addEventListener("click", (event) => {
+      const item = event.target.closest(".aca-nav-item");
+      if (!item) return;
+      event.preventDefault();
+      event.stopPropagation();
+      scrollAcaSection(item.dataset.acaTarget);
+    });
+  }
+
+  if (acaCase) {
+    acaCase.addEventListener("click", (event) => {
+      const card = event.target.closest(".aca-footer-card");
+      if (!card) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const file = card.dataset.acaNext;
+      if (!file) return;
+      const label = file === "OGM-exp.png" ? "Ocean Gate Ministries case study" : "Blind Dog case study";
+      openCaseStudy(file, label);
+    });
+  }
+
+  if (acaScene) {
+    acaScene.addEventListener("scroll", updateAcaNavFromScroll, { passive: true });
+  }
+
+  window.addEventListener("resize", alignAcaProblemText);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(alignAcaProblemText);
+
   acaModal.addEventListener("click", (event) => {
-    if (event.target.closest(".aca-viewer") || event.target.closest(".aca-modal-close")) return;
+    if (event.target.closest(".aca-viewer") || event.target.closest(".aca-modal-close") || event.target.closest(".aca-nav") || event.target.closest(".aca-footer-card")) return;
     if (acaScene && (event.target === acaScene || event.target === acaModal)) {
       const gutter = acaScene.offsetWidth - acaScene.clientWidth;
       const rect = acaScene.getBoundingClientRect();
