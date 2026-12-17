@@ -16,8 +16,10 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="styles.css?v=154">
+  <link rel="stylesheet" data-aca-fonts href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;600;700&family=Libre+Bodoni:ital,wght@1,600&display=swap">
+  <link rel="stylesheet" href="styles.css?v=155">
   <link rel="stylesheet" href="components/laptop/laptop.css?v=130">
+  <link rel="stylesheet" href="components/mobile/aca.css?v=3">
 </head>
 <body>
   <main class="viewport">
@@ -348,7 +350,220 @@
       <button class="project-hit project-hit-bd" type="button" data-project="bd" aria-label="Blind Dog Coffee"></button>
     </div>
     <div class="project-exp">
-      <img class="project-exp-sheet project-exp-aca" data-src="assets/laptop/ACA-exp.png" alt="Architectural Construction Alliance" draggable="false">
+      <article class="project-exp-aca mac-case" id="mac-case" aria-label="Architectural Construction Alliance case study" aria-hidden="true">
+        <div class="mac-nav-bar">
+        <nav class="mac-nav" aria-label="ACA case study sections">
+          <button class="mac-nav-item is-active" type="button" data-mac-target="mac-overview">
+            <span class="mac-dot" aria-hidden="true"></span><span>Overview</span>
+          </button>
+          <button class="mac-nav-item" type="button" data-mac-target="mac-problem">
+            <span class="mac-dot" aria-hidden="true"></span><span>Problem</span>
+          </button>
+          <button class="mac-nav-item" type="button" data-mac-target="mac-research">
+            <span class="mac-dot" aria-hidden="true"></span><span>Research</span>
+          </button>
+          <button class="mac-nav-item" type="button" data-mac-target="mac-process">
+            <span class="mac-dot" aria-hidden="true"></span><span>Process</span>
+          </button>
+          <button class="mac-nav-item" type="button" data-mac-target="mac-results">
+            <span class="mac-dot" aria-hidden="true"></span><span>Results</span>
+          </button>
+          <button class="mac-nav-item" type="button" data-mac-target="mac-reflections">
+            <span class="mac-dot" aria-hidden="true"></span><span>Reflections</span>
+          </button>
+        </nav>
+        </div>
+        <section class="mac-hero" id="mac-hero">
+          <div class="mac-brand">
+            <img class="mac-logo" data-src="assets/laptop/ACA/aca-logo.svg" alt="ACA" draggable="false">
+            <p>Architectural Construction Alliance</p>
+          </div>
+          <h1>Bridging Speed &amp; Clarity</h1>
+          <ul class="mac-badges">
+            <li class="is-shipped"><span class="mac-badge-dot" aria-hidden="true"></span><span>SHIPPED</span></li>
+            <li><span>PRODUCT DESIGNER</span></li>
+            <li><span>CALCULATOR</span></li>
+          </ul>
+          <figure class="mac-phone">
+            <img data-src="assets/laptop/ACA/mobile-sample.gif" alt="Select Desired Services, 0 of 7 Disciplines Selected" width="508" height="1058" draggable="false">
+          </figure>
+        </section>
+        <section class="mac-section mac-overview" id="mac-overview">
+          <h2 class="sr-only">Overview</h2>
+          <p class="mac-kicker">TL;DR</p>
+          <p class="mac-lead">I designed a cost calculator to take the guesswork out of early renovation budgeting for Los Angeles homeowners. By cutting down estimation time for both homeowners and builders, the tool helped turn slow weeks into <strong>2–3 new qualified project leads per week</strong>.</p>
+          <dl class="mac-meta">
+            <div><dt>MY ROLE</dt><dd>Product Designer</dd></div>
+            <div><dt>TIMELINE</dt><dd>3 Months, Spring 2025</dd></div>
+            <div><dt>TEAM</dt><dd>1 Product Manager<br>1 Software Developer<br>1 Content Designer</dd></div>
+            <div><dt>TOOLS</dt><dd>Figma<br>Adobe Photoshop<br>ChatGPT<br>Wordpress</dd></div>
+          </dl>
+        </section>
+        <section class="mac-section mac-problem" id="mac-problem">
+          <div class="mac-head">
+            <p class="mac-kicker">PROBLEM</p>
+            <div class="mac-title">
+              <span class="mac-rule" aria-hidden="true"></span>
+              <h2>Homeowners &amp; Builders lacked a shared cost baseline</h2>
+            </div>
+          </div>
+          <div class="mac-body">
+            <p>In order to estimate a build or remodel, Los Angeles homeowners had to chase scattered contractor quotes creating a <strong>slow, confusing experience</strong> with inconsistent pricing.</p>
+            <p>I was tasked with designing a guided cost calculator where homeowners could get a fast, transparent base estimate and builders could connect with budget aligned leads.</p>
+            <p class="mac-label">DESIGN CONSTRAINTS</p>
+            <ul class="mac-constraints">
+              <li>
+                <img data-src="assets/laptop/ACA/balance-icon.svg" alt="" draggable="false">
+                <span>Balance simplicity for homeowners with accurate lead data for builders</span>
+              </li>
+              <li>
+                <img data-src="assets/laptop/ACA/narrow-icon.svg" alt="" draggable="false">
+                <span>Keep the questionnaire short so complex scopes don't overwhelm users</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+        <section class="mac-section mac-research" id="mac-research">
+          <div class="mac-head">
+            <p class="mac-kicker">RESEARCH</p>
+            <div class="mac-title">
+              <span class="mac-rule" aria-hidden="true"></span>
+              <h2>Existing estimators felt either too vague or built only for contractors</h2>
+            </div>
+          </div>
+          <div class="mac-body">
+            <p>I audited competing construction calculators and mapped out the experience of a typical Los Angeles homeowner. Most existing tools were either <strong>paid software built for pros</strong> or generic national calculators that ignored LA labor and material costs.</p>
+            <img class="mac-map" data-src="assets/laptop/ACA/user-journey-map.svg" alt="Michelle Tan user journey from opening the calculator to agreeing on a set number" draggable="false">
+            <p class="mac-gap">At the same time, interviews and early project scoping showed that homeowners weren't looking for a binding contract on day one, they wanted <strong>fast, trustworthy cost context</strong> so they could decide whether a project fit their budget before talking to a builder.</p>
+            <img class="mac-map" data-src="assets/laptop/ACA/competitors-map.svg" alt="Competitor comparison of ACA, STACK, Home-Cost, and Clear Estimates" draggable="false">
+          </div>
+        </section>
+        <section class="mac-section mac-process" id="mac-process">
+          <div class="mac-head">
+            <p class="mac-kicker">PROCESS</p>
+            <div class="mac-title">
+              <span class="mac-rule" aria-hidden="true"></span>
+              <h2>Guiding estimate in 3 steps</h2>
+            </div>
+          </div>
+          <p class="mac-body mac-intro">Rather than building an overwhelming contractor takeoff form, I focused on the essential core loop guided project inputs, an itemized cost breakdown, and a low-friction lead capture step backed by three key UI decisions:</p>
+          <div class="mac-step" data-mac-lofi>
+            <p class="mac-index">01</p>
+            <div class="mac-main">
+              <h3>Bite-Sized Inputs &amp; Quick Ranges</h3>
+              <p>Broke project scoping into clear, progressive steps with quick-range presets so homeowners don't feel overwhelmed by technical jargon or long questionnaires.</p>
+              <div class="mac-shots mac-shots-lofi">
+                <img data-src="assets/laptop/ACA/lofi 1.png" alt="Lo-fi Select Project Type screen" width="461" height="1260" draggable="false">
+                <img data-src="assets/laptop/ACA/lofi 2.png" alt="Lo-fi lot size and quick range screen" width="452" height="855" draggable="false">
+                <img data-src="assets/laptop/ACA/lofi 3.png" alt="Lo-fi finish tier selection screen" width="458" height="1079" draggable="false">
+                <img data-src="assets/laptop/ACA/lofi 4.png" alt="Lo-fi Select Desired Services screen" width="455" height="1014" draggable="false">
+              </div>
+            </div>
+          </div>
+          <div class="mac-step" data-mac-hifi>
+            <p class="mac-index">02</p>
+            <div class="mac-main">
+              <h3>Visual Finish Tiers</h3>
+              <p>Structured cards with plain language expectations so non experts can self select realistically without needing contractor experience.</p>
+              <div class="mac-shots mac-shots-hifi">
+                <img data-src="assets/laptop/ACA/hifi 1.png" alt="Hi-fi project type screen" width="434" height="859" draggable="false">
+                <img data-src="assets/laptop/ACA/hifi 2.png" alt="Hi-fi lot size and quick size preset screen" width="435" height="859" draggable="false">
+                <img data-src="assets/laptop/ACA/hifi 3.png" alt="Hi-fi project style and finish tier screen" width="435" height="859" draggable="false">
+                <img data-src="assets/laptop/ACA/hifi 4.png" alt="Hi-fi Select Desired Services screen" width="435" height="859" draggable="false">
+              </div>
+            </div>
+          </div>
+          <div class="mac-step" data-mac-merge>
+            <p class="mac-index">03</p>
+            <div class="mac-main">
+              <h3>Transparent Breakdown Before Lead Capture</h3>
+              <p>Paired a clear preliminary estimate and cost-driver breakdown so users see genuine value before sharing contact details:</p>
+              <div class="mac-shots mac-shots-single">
+                <div class="mac-hifi5">
+                  <img data-src="assets/laptop/ACA/hifi 5.png" alt="Hi-fi estimate breakdown screen" width="448" height="858" draggable="false">
+                  <span class="mac-valuation" aria-hidden="true">$0.00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="mac-section mac-metrics" id="mac-results">
+          <div class="mac-head">
+            <p class="mac-kicker">ROLLOUT &amp; METRICS</p>
+            <div class="mac-title">
+              <span class="mac-rule" aria-hidden="true"></span>
+              <h2>Validating locally before scaling across ACA’s channels</h2>
+            </div>
+          </div>
+          <div class="mac-body">
+            <p>To test real world conversion without heavy upfront ad spend, we rolled out the calculator in phases, starting with a local QR-code pilot at Los Angeles rebuild events before launching on ACA’s site.</p>
+            <div class="mac-impact">
+              <div class="mac-stat">
+                <p class="mac-stat-value">2–3</p>
+                <p class="mac-stat-caption">New qualified leads / week</p>
+              </div>
+              <span class="mac-impact-rule" aria-hidden="true"></span>
+              <p class="mac-takeaway">Cutting down back-and-forth estimation time helped turn zero-inquiry weeks into consistent weekly consultation leads</p>
+            </div>
+            <div class="mac-framework">
+              <p class="mac-framework-kicker">MEASUREMENT FRAMEWORK</p>
+              <dl class="mac-rows">
+                <div><dt>North Star</dt><dd>Completed calculator estimates that convert into booked consultation requests.</dd></div>
+                <div><dt>Leading</dt><dd>QR Scans, calculator start rate, completion rate, ‘Book Consultation’ clicks</dd></div>
+                <div><dt>Lagging</dt><dd>Weekly consultation requests, signed projects from calculator leads average project value</dd></div>
+                <div><dt>Guardrails</dt><dd>Form drop-off before completion, error/loading rates, inaccurate estimate reports</dd></div>
+              </dl>
+            </div>
+          </div>
+        </section>
+        <section class="mac-section mac-reflections" id="mac-reflections">
+          <p class="mac-kicker">REFLECTIONS</p>
+          <h2 class="sr-only">Reflections</h2>
+          <div class="mac-reflections-list">
+            <div class="mac-reflection">
+              <img data-src="assets/laptop/ACA/shape-icon.svg" alt="" draggable="false">
+              <h3>Shared Language</h3>
+              <p>Cutting down estimation time helped builders and homeowners align faster on real project needs without getting bogged down in early back and forth.</p>
+            </div>
+            <div class="mac-reflection">
+              <img data-src="assets/laptop/ACA/room-icon.svg" alt="" draggable="false">
+              <h3>Room to breath</h3>
+              <p>Fewer upfront questions kept the flow lightweight and made renovation choices easier for homeowners to navigate with confidence.</p>
+            </div>
+            <div class="mac-reflection">
+              <img data-src="assets/laptop/ACA/steady-icon.svg" alt="" draggable="false">
+              <h3>Steady Iteration</h3>
+              <p>Refining how information was paced through feedback helped turn slow weeks into 2 – 3 qualified project leads per week.</p>
+            </div>
+          </div>
+        </section>
+        <section class="mac-footer" id="mac-footer" aria-label="More projects">
+          <img class="mac-thanks" data-src="assets/laptop/ACA/thankyou_text.svg" alt="thanks for making it this far" draggable="false">
+          <span class="mac-footer-rule" aria-hidden="true"></span>
+          <div class="mac-cards">
+            <button class="mac-card" type="button" data-mac-next="ogm" aria-label="Ocean Gate Ministries">
+              <img class="mac-card-media" data-src="assets/laptop/ACA/ogm_card.png" alt="" draggable="false">
+              <span class="mac-card-meta">
+                <span class="mac-card-brand">
+                  <img class="mac-card-icon" data-src="assets/laptop/ACA/ogm_icon.png" alt="" draggable="false">
+                  <span>Ocean Gate Ministries</span>
+                </span>
+                <span class="mac-card-shipped"><span class="mac-card-dot" aria-hidden="true"></span><span>SHIPPED</span></span>
+              </span>
+            </button>
+            <button class="mac-card" type="button" data-mac-next="bd" aria-label="Blind Dog Coffee">
+              <img class="mac-card-media" data-src="assets/laptop/ACA/bd_card.png" alt="" draggable="false">
+              <span class="mac-card-meta">
+                <span class="mac-card-brand">
+                  <img class="mac-card-icon" data-src="assets/laptop/ACA/bd_icon.png" alt="" draggable="false">
+                  <span>Blind Dog Coffee</span>
+                </span>
+                <span class="mac-card-shipped"><span class="mac-card-dot" aria-hidden="true"></span><span>SHIPPED</span></span>
+              </span>
+            </button>
+          </div>
+        </section>
+      </article>
       <img class="project-exp-sheet project-exp-ogm" data-src="assets/laptop/OGM-exp.png" alt="Ocean Gate Ministries" draggable="false">
       <img class="project-exp-sheet project-exp-bd" data-src="assets/laptop/BD-exp.png" alt="Blind Dog Coffee" draggable="false">
     </div>
@@ -382,7 +597,8 @@
     })();
   </script>
 
-  <script src="script.js?v=106"></script>
+  <script src="script.js?v=107"></script>
   <script src="components/laptop/laptop.js?v=133"></script>
+  <script src="components/mobile/aca.js?v=3"></script>
 </body>
 </html>

@@ -467,8 +467,11 @@ function showProjectSheet(id) {
 
 function openProjects() {
   if (!projectsModal) return;
-  hydrateMedia(projectsModal, (el) => el.classList.contains("project-exp-sheet"));
+  hydrateMedia(projectsModal, (el) => {
+    return el.classList.contains("project-exp-sheet") || !!el.closest(".mac-case");
+  });
   closeMobileContact();
+  if (window.macAca) window.macAca.close();
   projectsModal.classList.remove("is-expanded");
   delete projectsModal.dataset.project;
   unloadProjectSheets();
@@ -487,10 +490,15 @@ function openProject(id) {
   projectsModal.scrollTop = 0;
   projectsModal.classList.add("is-expanded");
   revealModal(projectsModal);
+  if (window.macAca) {
+    if (id === "aca") window.macAca.open();
+    else window.macAca.close();
+  }
 }
 
 function closeProjectSheet() {
   if (!projectsModal) return;
+  if (window.macAca) window.macAca.close();
   projectsModal.classList.remove("is-expanded");
   delete projectsModal.dataset.project;
   unloadProjectSheets();
